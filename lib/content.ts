@@ -107,7 +107,68 @@ export const writing: Entry[] = [
   },
 ];
 
-export const stack: { group: string; items: string[] }[] = [
+// shown on /skills. Showcase images load straight from each repo's README, so they stay current.
+// An image with a size is drawn small, in a row; one without fills the page width.
+export type Skill = {
+  title: string;
+  summary: string;
+  href: string;
+  showcase?: { src: string; alt: string; size?: number }[];
+};
+
+const raw = (repo: string, path: string) => `https://raw.githubusercontent.com/isaiahagi/${repo}/HEAD/${path}`;
+
+const portalIcon = (name: string, alt: string, size: number) => ({
+  src: raw("pixel-portal-icons", `docs/${name}.gif`),
+  alt,
+  size,
+});
+
+export const skills: Skill[] = [
+  {
+    title: "cartoon-3d-model",
+    summary:
+      "Ask Claude for a cartoon 3D model and it writes a Blender script, renders previews, fixes what looks wrong and exports game-ready files.",
+    href: "https://github.com/isaiahagi/cartoon-3d-model",
+    showcase: [{ src: raw("cartoon-3d-model", "sample-preview.png"), alt: "Sample mushroom" }],
+  },
+  {
+    title: "Gorilla-PM-Skill",
+    summary:
+      "A Claude skill (and a standalone pipeline) for building cartoony low-poly gorilla VR player models: one watertight mesh, rigged, weight-painted and textured, from a reference turnaround. It can match the reference (v1 head) or make an original variant in the same style (v2 head).",
+    href: "https://github.com/isaiahagi/Gorilla-PM-Skill",
+    showcase: [
+      { src: raw("Gorilla-PM-Skill", "assets/examples/v2_turnaround.png"), alt: "v2 turnaround" },
+      { src: raw("Gorilla-PM-Skill", "assets/examples/head_v1_vs_v2.png"), alt: "v1 vs v2 head" },
+      { src: raw("Gorilla-PM-Skill", "assets/examples/v1_brown_turnaround.png"), alt: "v1 head, brown palette" },
+    ],
+  },
+  {
+    title: "roblox-ui-skill",
+    summary:
+      "A reusable Roblox UI/UX skill for Claude, Codex, and coding agents. It exists for one reason: stop AI from making bad Roblox UI. Instead of one giant prompt, it gives agents reusable guidance for Roblox-native layouts, responsive UI, gameplay HUDs, touch/controller support, motion, debugging, style direction, and anti-slop checks.",
+    href: "https://github.com/isaiahagi/roblox-ui-skill",
+  },
+  {
+    title: "pixel-portal-icons",
+    summary:
+      "Not really a skill, but a cool way to train your Claude for this style of icons (Claude Code custom icons).",
+    href: "https://github.com/isaiahagi/pixel-portal-icons",
+    showcase: [
+      portalIcon("coding", "Writing code", 96),
+      portalIcon("terminal", "Running commands", 96),
+      portalIcon("web", "Browsing the web", 96),
+      portalIcon("agents", "Running agents", 96),
+      portalIcon("sleeping", "Sleeping", 96),
+      portalIcon("rank_builder", "Builder badge", 64),
+      portalIcon("rank_architect", "Architect badge", 64),
+      portalIcon("rank_wizard", "Wizard badge", 64),
+      portalIcon("rank_ascended", "Ascended badge", 64),
+    ],
+  },
+];
+
+export const stack:{ group: string; items: string[] }[] = [
   { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "C#", "Rust"] },
   { group: "Web & app", items: ["Next.js", "React Native", "HTML", "CSS", "PostgreSQL"] },
   { group: "Games", items: ["Unity", "Unreal Engine", "Roblox Studio", "Blender", "VR/XR"] },
