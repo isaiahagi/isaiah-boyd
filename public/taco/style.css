@@ -1,0 +1,31 @@
+/* taco bombs: the same plain look as isaiahboyd.xyz */
+:root { color-scheme: light dark; }
+
+body { max-width: 650px; margin: 50px auto; padding: 0 16px; font-family: "Times New Roman", Times, serif; font-size: 16px; line-height: 1.4; overflow-wrap: break-word; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 24px; }
+h2 { font-size: 20px; margin-top: 40px; }
+h3 { font-size: 16px; margin-bottom: 4px; }
+li { margin-bottom: 2px; }
+img { max-width: 100%; height: auto; }
+.updated { opacity: 0.7; }
+
+.logo { display: block; width: 220px; margin: 0 0 8px -10px; }
+.hero { display: block; width: 420px; margin: 24px auto; }
+
+/* taco list */
+.tacos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; padding: 0; margin: 16px 0; list-style: none; }
+.tacos li { margin: 0; text-align: center; }
+.tacos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; margin-bottom: 4px; }
+@media (max-width: 480px) { .tacos { grid-template-columns: repeat(2, 1fr); } }
+
+/* maps */
+figure { margin: 0 0 24px; }
+figure img { display: block; width: 100%; border-radius: 4px; }
+figcaption { margin-top: 6px; }
+
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 4px 8px; text-align: left; vertical-align: top; border: 1px solid #8886; }
+
+footer { margin-top: 48px; }
