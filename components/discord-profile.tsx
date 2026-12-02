@@ -10,12 +10,14 @@ type LanyardUser = {
   avatar_decoration_data: { asset: string } | null;
 };
 
+type Status = "online" | "idle" | "dnd" | "offline";
+
 type LanyardResponse = {
   success: boolean;
-  data?: { discord_user: LanyardUser; discord_status: "online" | "idle" | "dnd" | "offline" };
+  data?: { discord_user: LanyardUser; discord_status: Status };
 };
 
-const statusText = { online: "online", idle: "idle", dnd: "do not disturb", offline: "offline" };
+const statusText: Record<Status, string> = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
 
 const cdn = "https://cdn.discordapp.com";
 
@@ -39,33 +41,37 @@ export function DiscordProfile() {
   const avatar = user ? user.avatar : discord.avatar;
   // null means the decoration was taken off, so don't fall back to the saved one
   const decoration = user ? user.avatar_decoration_data?.asset : discord.decoration;
+  const status = data?.discord_status;
 
   return (
-    <div className="my-6 flex items-center gap-4">
+    <div className="discord">
       {/* Discord draws decorations at 1.2x the avatar, centered on it */}
-      <div className="relative m-2 size-20 shrink-0">
+      <div className="discord-avatar">
         <img
-          src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=160` : `${cdn}/embed/avatars/0.png`}
+          src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=128` : `${cdn}/embed/avatars/0.png`}
           alt="My Discord avatar"
-          width={80}
-          height={80}
-          className="rounded-full"
+          width={56}
+          height={56}
         />
         {decoration && (
           <img
+            className="discord-deco"
             src={`${cdn}/avatar-decoration-presets/${decoration}.png?size=240&passthrough=true`}
             alt=""
-            width={96}
-            height={96}
-            className="pointer-events-none absolute -top-2 -left-2 size-24 max-w-none"
+            width={67}
+            height={67}
           />
         )}
       </div>
       <div>
-        <b>{user?.global_name ?? discord.displayName}</b>
-        <br />
-        {username} on Discord
-        {data && <> ({statusText[data.discord_status]})</>}
+        <div style={{ fontWeight: 600, letterSpacing: "-0.01em" }}>{user?.global_name ?? discord.displayName}</div>
+        <div style={{ fontSize: 14, color: "var(--muted)" }}>{username} on Discord</div>
+        {status && (
+          <span className="status" data-s={status}>
+            <i />
+            {statusText[status]}
+          </span>
+        )}
       </div>
     </div>
   );

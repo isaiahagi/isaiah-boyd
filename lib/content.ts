@@ -3,107 +3,95 @@
 export const site = {
   name: "Isaiah Boyd",
   url: "https://isaiahboyd.xyz",
-  role: "Software engineer & game developer",
+  role: "AI student & game developer",
   location: "Palm Coast, Florida",
   email: "contact@isaiahboyd.xyz",
   description:
-    "Isaiah Boyd is a software engineer and game developer in Palm Coast, Florida, working on VR/XR games, full stack development and AI.",
+    "Isaiah Boyd is an AI student and game developer. He builds games in Roblox Studio, Unity and Unreal Engine, and makes skills, plugins and MCPs for people who use AI.",
+};
+
+export const links = {
+  github: "https://github.com/isaiahagi",
+  x: "https://x.com/IsaiahSrc",
+  discord: "https://discord.com/users/1313630076809510975",
 };
 
 export const about = [
-  "From Palm Coast, Florida",
-  "Shipping updates and building products for 4+ years",
-  "I build VR games, websites and AI tools",
-  "I train language models on my own computer and home server",
+  "I'm an artificial intelligence student. I work on games inside game engines such as Roblox Studio, Unity and Unreal Engine.",
+  "I've been building skills, plugins and MCPs for AI users and everyday people, and games for my friends, my family and whole game communities, so everyone gets a fun experience.",
+  "I'm open to questions about AI! I love talking about it and using it as a dev tool. I do vibecode some apps, but I actually understand what's happening behind the code.",
 ];
 
 export type Role = {
   org: string;
   title: string;
   summary?: string;
-  metric?: { value: string; label: string };
-  links: { label: string; href: string }[];
+  href: string;
 };
 
 export const work: Role[] = [
   {
-    org: "Courtwork",
-    title: "Founder & Developer · VR/XR",
-    metric: { value: "3,100+", label: "all-time players" },
-    links: [{ label: "Discord", href: "https://discord.gg/courtworkvr" }],
+    org: "Coder Social",
+    title: "Software Engineer & Head of Design",
+    href: "https://codersocial.com",
   },
   {
-    org: "Ding Dong Ditch!",
-    title: "Co-Founder & Developer · VR/XR",
-    metric: { value: "2,600+", label: "all-time players" },
-    links: [{ label: "Discord", href: "https://discord.gg/zruGSeWJGd" }],
-  },
-  {
-    org: "Basketball Heroes",
-    title: "Head Developer & Manager",
-    summary:
-      "Multiplayer VR basketball built in Unity. I work on gameplay, physics, multiplayer and interface, and coordinate development and beta testing.",
-    metric: { value: "450+", label: "all-time players" },
-    links: [{ label: "Discord", href: "https://discord.gg/q6u7HD52Wj" }],
+    org: "BB Heroes VR",
+    title: "Head Developer · 3D Modeler · Unity Developer",
+    href: "https://bbheroesvr.com",
   },
   {
     org: "Dusk Bot",
-    title: "Software Engineer & Contributor",
-    summary:
-      "Open-source AI agents: a team of bots, each with its own memory and computer, running on your own models or existing AI subscriptions.",
-    links: [
-      { label: "dusk.bot", href: "https://dusk.bot" },
-      { label: "GitHub", href: "https://github.com/DuskBotAI/duskbot" },
-    ],
+    title: "Contributor",
+    href: "https://dusk.bot",
   },
 ];
 
-export type Entry = { title: string; summary: string; meta: string; href?: string };
+export type Project = {
+  title: string;
+  summary: string;
+  tag: string;
+  links: { label: string; href: string }[];
+};
 
-export const projects: Entry[] = [
+export const projects: Project[] = [
   {
-    title: "roblox-ai",
-    summary: "More than 12,000 Roblox UI references for AI coding assistants to study when designing interfaces.",
-    meta: "200+ stars",
-    href: "https://github.com/isaiahagi/roblox-ai",
+    title: "Opcoda",
+    summary: "A small app that gives your local models a home, where they can create, edit, delete and manage files and folders.",
+    tag: "Local AI",
+    links: [
+      { label: "Site", href: "https://opcoda.cc" },
+      { label: "GitHub", href: "https://github.com/isaiahagi/Opcoda" },
+    ],
   },
   {
     title: "Brickyard",
-    summary: "A control surface for building Roblox games with the AI coding agents you already use.",
-    meta: "Beta",
-    href: "https://brickyard.ch",
+    summary:
+      "A control surface for building Roblox games with the AI coding agents you already use. Free, open source, no keys.",
+    tag: "Beta",
+    links: [
+      { label: "Site", href: "https://brickyard.ch" },
+      { label: "GitHub", href: "https://github.com/isaiahagi/brickyard" },
+    ],
   },
   {
     title: "playhead-mcp",
-    summary: "An MCP server that lets agents watch local video files, with change-aware filmstrips and synced speech.",
-    meta: "Python",
-    href: "https://github.com/isaiahagi/playhead-mcp",
+    summary:
+      "An MCP server that lets Claude, Codex and other agents watch local video: what changed on screen, what was said, when it got loud.",
+    tag: "MCP",
+    links: [{ label: "GitHub", href: "https://github.com/isaiahagi/playhead-mcp" }],
   },
   {
-    title: "Opcoda",
-    summary: "A small AI model trained for coding in HTML, JavaScript, CSS and Python.",
-    meta: "AI model",
-    href: "https://opcoda.cc",
+    title: "unity-local-mcp",
+    summary: "An MCP server that connects local AI models and agents to the Unity editor.",
+    tag: "MCP",
+    links: [{ label: "GitHub", href: "https://github.com/isaiahagi/unity-local-mcp" }],
   },
   {
-    title: "PRIMAL",
-    summary: "A VR fan game inspired by Gorilla Tag. I founded it.",
-    meta: "VR",
-  },
-];
-
-export const writing: Entry[] = [
-  {
-    title: "Learn AI",
-    summary: "How I use coding agents, models and local AI to build games, websites and software.",
-    meta: "Guide",
-    href: "/learnai/",
-  },
-  {
-    title: "Learn AI Pro",
-    summary: "For people already comfortable with AI: tools, subagents, live benchmarks and training at home.",
-    meta: "Guide",
-    href: "/learnai/pro",
+    title: "roblox-ai",
+    summary: "A curated collection of over 12,000 Roblox UI references for AI coding assistants to study as design inspiration.",
+    tag: "Reference",
+    links: [{ label: "GitHub", href: "https://github.com/isaiahagi/roblox-ai" }],
   },
 ];
 
@@ -146,7 +134,7 @@ export const skills: Skill[] = [
   {
     title: "roblox-ui-skill",
     summary:
-      "A reusable Roblox UI/UX skill for Claude, Codex, and coding agents. It exists for one reason: stop AI from making bad Roblox UI. Instead of one giant prompt, it gives agents reusable guidance for Roblox-native layouts, responsive UI, gameplay HUDs, touch/controller support, motion, debugging, style direction, and anti-slop checks.",
+      "A reusable Roblox UI/UX skill for Claude, Codex and coding agents. It exists for one reason: stop AI from making bad Roblox UI. Reusable guidance for Roblox-native layouts, responsive UI, gameplay HUDs, touch/controller support, motion, debugging, style direction and anti-slop checks.",
     href: "https://github.com/isaiahagi/roblox-ui-skill",
   },
   {
@@ -168,39 +156,17 @@ export const skills: Skill[] = [
   },
 ];
 
-export const stack:{ group: string; items: string[] }[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "C#", "Rust"] },
-  { group: "Web & app", items: ["Next.js", "React Native", "HTML", "CSS", "PostgreSQL"] },
-  { group: "Games", items: ["Unity", "Unreal Engine", "Roblox Studio", "Blender", "VR/XR"] },
-  { group: "AI", items: ["Claude Code", "Codex", "RAG", "JAX", "SGLang"] },
-  { group: "Interests", items: ["Local models", "Model training", "Coding agents", "3D modeling"] },
-];
-
-// Distilled from the Learn AI guide in public/learnai.
-export const beliefs: { title: string; note: string }[] = [
-  {
-    title: "A successful build is not a working product.",
-    note: "Play the game yourself. An agent saying it fixed something does not make it true.",
-  },
-  {
-    title: "Understand your own project.",
-    note: "You do not need to be a senior engineer to make something cool, but knowing your own code saves you later.",
-  },
-  {
-    title: "Core first, features second.",
-    note: "Build one system at a time and get the actual gameplay working before anything extra.",
-  },
-  {
-    title: "Use what works.",
-    note: "No loyalty to one model or company. Benchmarks help, but testing on your own project decides.",
-  },
-  { title: "Just build stuff.", note: "Experiment, learn from it and keep going." },
+export const craft: { group: string; items: string[] }[] = [
+  { group: "Build", items: ["TypeScript", "JavaScript", "HTML", "React", "Next.js", "Rust", "Python"] },
+  { group: "Design", items: ["CSS", "Figma", "Photopea"] },
+  { group: "Ship", items: ["Cloudflare", "Vercel"] },
+  { group: "AI", items: ["Claude Code", "Codex", "Ollama", "OpenCode", "xAI", "Antigravity"] },
 ];
 
 export const socials: { label: string; handle: string; href: string }[] = [
-  { label: "X", handle: "@IsaiahSrc", href: "https://x.com/IsaiahSrc" },
+  { label: "GitHub", handle: "isaiahagi", href: links.github },
+  { label: "X", handle: "@IsaiahSrc", href: links.x },
   { label: "TikTok", handle: "@izzyytech", href: "https://www.tiktok.com/@izzyytech" },
-  { label: "GitHub", handle: "isaiahagi", href: "https://github.com/isaiahagi" },
 ];
 
 // shown by components/discord-profile.tsx. The other values are used if Lanyard can't be reached.

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Fragment } from "react";
-import { DiscordProfile } from "@/components/discord-profile";
-import { site, skills } from "@/lib/content";
+import { skills, site } from "@/lib/content";
 
 const title = `Skills · ${site.name}`;
 const description = `Skills ${site.name} has made for Claude and other coding agents.`;
@@ -17,44 +15,43 @@ export const metadata: Metadata = {
 export default function Skills() {
   return (
     <main>
-      <h2>Skills</h2>
-      <p>Skills I&apos;ve made so far, all on GitHub.</p>
+      <h1 className="page-title rise">Skills</h1>
+      <p className="lede rise" style={{ "--i": 1, color: "var(--muted)", fontSize: 16 } as React.CSSProperties}>
+        Skills I&apos;ve made for Claude and other coding agents, all on GitHub.
+      </p>
 
-      <DiscordProfile />
-
-      <ul>
+      <ul className="section rise" style={{ "--i": 2, marginTop: 40 } as React.CSSProperties}>
         {skills.map(({ title, summary, href, showcase }) => (
-          <li key={title}>
-            <a href={href}>{title}</a>: {summary}
+          <li key={title} className="skill">
+            <a href={href} className="skill-title u">
+              {title}
+              <span className="arrow">↗</span>
+            </a>
+            <p className="skill-sum">{summary}</p>
             {showcase && (
-              <div className="mt-2 flex flex-wrap items-center gap-2">
+              <div className="showcase">
                 {showcase.map(({ src, alt, size }, i) => (
                   <Fragment key={src}>
                     {/* a new size starts a new row, like the README */}
-                    {i > 0 && size !== showcase[i - 1].size && <span className="basis-full" />}
-                    <a href={src} className={size ? undefined : "w-full"}>
+                    {i > 0 && size !== showcase[i - 1].size && <span style={{ flexBasis: "100%" }} />}
+                    <a href={src} style={size ? undefined : { width: "100%" }}>
                       <img
                         src={src}
                         alt={alt}
                         width={size}
                         height={size}
                         loading="lazy"
-                        className={size ? "block" : "block h-auto max-w-full"}
+                        style={size ? undefined : { height: "auto", maxWidth: "100%" }}
                       />
                     </a>
                   </Fragment>
                 ))}
               </div>
             )}
-            <hr className="my-6" />
           </li>
         ))}
-        <li>Posting more soon!</li>
       </ul>
-
-      <p>
-        <Link href="/">Back to {site.name}</Link>
-      </p>
+      <p className="note">More coming soon.</p>
     </main>
   );
 }
