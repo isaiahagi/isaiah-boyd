@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { DiscordProfile } from "@/components/discord-profile";
-import { Greeting } from "@/components/greeting";
+import { HeroIdentity } from "@/components/discord-profile";
 import { Logo } from "@/components/logo";
 import { Projects } from "@/components/projects";
 import { Rows, SectionHead } from "@/components/rows";
@@ -25,12 +24,7 @@ export default function Home() {
     <main>
       <section className="hero">
         <div className="identity rise" style={rise(0)}>
-          <img className="avatar" src="/img/avatar-mii.webp" alt={site.name} width={56} height={56} />
-          <div>
-            <Greeting />
-            <h1 className="name">{site.name}</h1>
-            <p className="role">{site.role}</p>
-          </div>
+          <HeroIdentity />
         </div>
         <div className="about rise" style={rise(1)}>
           <p>
@@ -134,7 +128,6 @@ export default function Home() {
 
       <section id="contact" className="section">
         <SectionHead title="Elsewhere" />
-        <DiscordProfile />
         <Rows
           items={socials.map(({ label, handle, href }) => ({
             key: label,

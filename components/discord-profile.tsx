@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { discord } from "@/lib/content";
+import { discord, site } from "@/lib/content";
+import { Greeting } from "./greeting";
 
 type LanyardUser = {
   username: string;
-  global_name: string | null;
   avatar: string | null;
   avatar_decoration_data: { asset: string } | null;
 };
@@ -21,7 +21,8 @@ const statusText: Record<Status, string> = { online: "Online", idle: "Idle", dnd
 
 const cdn = "https://cdn.discordapp.com";
 
-export function DiscordProfile() {
+/** The top of the page: my live Discord avatar, decoration and status next to my name. */
+export function HeroIdentity() {
   const [data, setData] = useState<LanyardResponse["data"]>();
 
   useEffect(() => {
@@ -44,35 +45,35 @@ export function DiscordProfile() {
   const status = data?.discord_status;
 
   return (
-    <div className="discord">
+    <>
       {/* Discord draws decorations at 1.2x the avatar, centered on it */}
-      <div className="discord-avatar">
+      <div className="avatar-wrap">
         <img
-          src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=96` : `${cdn}/embed/avatars/0.png`}
-          alt="My Discord avatar"
-          width={48}
-          height={48}
+          className="avatar"
+          src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=128` : `${cdn}/embed/avatars/0.png`}
+          alt={`${site.name} on Discord`}
+          width={56}
+          height={56}
         />
         {decoration && (
           <img
-            className="discord-deco"
+            className="avatar-deco"
             src={`${cdn}/avatar-decoration-presets/${decoration}.png?size=240&passthrough=true`}
             alt=""
-            width={58}
-            height={58}
+            width={67}
+            height={67}
           />
         )}
       </div>
       <div>
-        <div style={{ fontWeight: 600, letterSpacing: "-0.01em" }}>{user?.global_name ?? discord.displayName}</div>
-        <div style={{ fontSize: 14, color: "var(--muted)" }}>{username} on Discord</div>
-        {status && (
-          <span className="status" data-s={status}>
-            <i />
-            {statusText[status]}
-          </span>
-        )}
+        <Greeting />
+        <h1 className="name">{site.name}</h1>
+        <p className="role">{site.role}</p>
+        <p className="status" data-s={status ?? "offline"}>
+          <i />
+          {status ? statusText[status] : "Discord"} · {username}
+        </p>
       </div>
-    </div>
+    </>
   );
 }
