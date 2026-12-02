@@ -48,18 +48,18 @@ export function DiscordProfile() {
       {/* Discord draws decorations at 1.2x the avatar, centered on it */}
       <div className="discord-avatar">
         <img
-          src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=128` : `${cdn}/embed/avatars/0.png`}
+          src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=96` : `${cdn}/embed/avatars/0.png`}
           alt="My Discord avatar"
-          width={56}
-          height={56}
+          width={48}
+          height={48}
         />
         {decoration && (
           <img
             className="discord-deco"
             src={`${cdn}/avatar-decoration-presets/${decoration}.png?size=240&passthrough=true`}
             alt=""
-            width={67}
-            height={67}
+            width={58}
+            height={58}
           />
         )}
       </div>

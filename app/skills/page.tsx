@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
+import { Arrow } from "@/components/icons";
 import { skills, site } from "@/lib/content";
 
 const title = `Skills · ${site.name}`;
@@ -16,16 +17,16 @@ export default function Skills() {
   return (
     <main>
       <h1 className="page-title rise">Skills</h1>
-      <p className="lede rise" style={{ "--i": 1, color: "var(--muted)", fontSize: 16 } as React.CSSProperties}>
+      <p className="about rise" style={{ "--i": 1, color: "var(--muted)", fontSize: 14.5 } as React.CSSProperties}>
         Skills I&apos;ve made for Claude and other coding agents, all on GitHub.
       </p>
 
-      <ul className="section rise" style={{ "--i": 2, marginTop: 40 } as React.CSSProperties}>
+      <ul className="section rise" style={{ "--i": 2 } as React.CSSProperties}>
         {skills.map(({ title, summary, href, showcase }) => (
           <li key={title} className="skill">
-            <a href={href} className="skill-title u">
+            <a href={href} className="skill-title u" target="_blank" rel="noreferrer">
               {title}
-              <span className="arrow">↗</span>
+              <Arrow style={{ marginLeft: 6 }} />
             </a>
             <p className="skill-sum">{summary}</p>
             {showcase && (

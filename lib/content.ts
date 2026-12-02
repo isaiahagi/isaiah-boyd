@@ -17,7 +17,6 @@ export const links = {
 };
 
 export const about = [
-  "I'm an artificial intelligence student. I work on games inside game engines such as Roblox Studio, Unity and Unreal Engine.",
   "I've been building skills, plugins and MCPs for AI users and everyday people, and games for my friends, my family and whole game communities, so everyone gets a fun experience.",
   "I'm open to questions about AI! I love talking about it and using it as a dev tool. I do vibecode some apps, but I actually understand what's happening behind the code.",
 ];
@@ -25,73 +24,66 @@ export const about = [
 export type Role = {
   org: string;
   title: string;
-  summary?: string;
   href: string;
+  logo: string;
 };
 
 export const work: Role[] = [
-  {
-    org: "Coder Social",
-    title: "Software Engineer & Head of Design",
-    href: "https://codersocial.com",
-  },
-  {
-    org: "BB Heroes VR",
-    title: "Head Developer · 3D Modeler · Unity Developer",
-    href: "https://bbheroesvr.com",
-  },
-  {
-    org: "Dusk Bot",
-    title: "Contributor",
-    href: "https://dusk.bot",
-  },
+  { org: "Coder Social", title: "Software Engineer & Head of Design", href: "https://codersocial.com", logo: "/work/codersocial.png" },
+  { org: "BB Heroes VR", title: "Head Developer · 3D Modeler · Unity Developer", href: "https://bbheroesvr.com", logo: "/work/bbheroes.png" },
+  { org: "Dusk Bot", title: "Contributor", href: "https://dusk.bot", logo: "/work/dusk.png" },
 ];
 
 export type Project = {
   title: string;
+  tagline: string; // shown beside the name in the list
   summary: string;
-  tag: string;
-  links: { label: string; href: string }[];
+  logo: string;
+  image?: string; // preview shown on hover and in the grid
+  site?: string;
+  repo?: string;
 };
 
 export const projects: Project[] = [
   {
     title: "Opcoda",
+    tagline: "A home for local models",
     summary: "A small app that gives your local models a home, where they can create, edit, delete and manage files and folders.",
-    tag: "Local AI",
-    links: [
-      { label: "Site", href: "https://opcoda.cc" },
-      { label: "GitHub", href: "https://github.com/isaiahagi/Opcoda" },
-    ],
+    logo: "/projects/opcoda.svg",
+    image: "/projects/opcoda-preview.png",
+    site: "https://opcoda.cc",
+    repo: "https://github.com/isaiahagi/Opcoda",
   },
   {
     title: "Brickyard",
-    summary:
-      "A control surface for building Roblox games with the AI coding agents you already use. Free, open source, no keys.",
-    tag: "Beta",
-    links: [
-      { label: "Site", href: "https://brickyard.ch" },
-      { label: "GitHub", href: "https://github.com/isaiahagi/brickyard" },
-    ],
+    tagline: "AI agents for Roblox Studio",
+    summary: "A control surface for building Roblox games with the AI coding agents you already use. Free, open source, no keys.",
+    logo: "/projects/brickyard.png",
+    image: "/projects/brickyard-preview.png",
+    site: "https://brickyard.ch",
+    repo: "https://github.com/isaiahagi/brickyard",
   },
   {
     title: "playhead-mcp",
+    tagline: "Let agents watch video",
     summary:
       "An MCP server that lets Claude, Codex and other agents watch local video: what changed on screen, what was said, when it got loud.",
-    tag: "MCP",
-    links: [{ label: "GitHub", href: "https://github.com/isaiahagi/playhead-mcp" }],
+    logo: "/projects/playhead.svg",
+    repo: "https://github.com/isaiahagi/playhead-mcp",
   },
   {
     title: "unity-local-mcp",
+    tagline: "Local models in Unity",
     summary: "An MCP server that connects local AI models and agents to the Unity editor.",
-    tag: "MCP",
-    links: [{ label: "GitHub", href: "https://github.com/isaiahagi/unity-local-mcp" }],
+    logo: "/projects/unity-local-mcp.svg",
+    repo: "https://github.com/isaiahagi/unity-local-mcp",
   },
   {
     title: "roblox-ai",
+    tagline: "12,000+ Roblox UI references",
     summary: "A curated collection of over 12,000 Roblox UI references for AI coding assistants to study as design inspiration.",
-    tag: "Reference",
-    links: [{ label: "GitHub", href: "https://github.com/isaiahagi/roblox-ai" }],
+    logo: "/logos/roblox.svg",
+    repo: "https://github.com/isaiahagi/roblox-ai",
   },
 ];
 
@@ -99,6 +91,7 @@ export const projects: Project[] = [
 // An image with a size is drawn small, in a row; one without fills the page width.
 export type Skill = {
   title: string;
+  tagline: string;
   summary: string;
   href: string;
   showcase?: { src: string; alt: string; size?: number }[];
@@ -115,6 +108,7 @@ const portalIcon = (name: string, alt: string, size: number) => ({
 export const skills: Skill[] = [
   {
     title: "cartoon-3d-model",
+    tagline: "Cartoon 3D models from Blender",
     summary:
       "Ask Claude for a cartoon 3D model and it writes a Blender script, renders previews, fixes what looks wrong and exports game-ready files.",
     href: "https://github.com/isaiahagi/cartoon-3d-model",
@@ -122,6 +116,7 @@ export const skills: Skill[] = [
   },
   {
     title: "Gorilla-PM-Skill",
+    tagline: "Low-poly gorilla VR models",
     summary:
       "A Claude skill (and a standalone pipeline) for building cartoony low-poly gorilla VR player models: one watertight mesh, rigged, weight-painted and textured, from a reference turnaround. It can match the reference (v1 head) or make an original variant in the same style (v2 head).",
     href: "https://github.com/isaiahagi/Gorilla-PM-Skill",
@@ -133,12 +128,14 @@ export const skills: Skill[] = [
   },
   {
     title: "roblox-ui-skill",
+    tagline: "Better Roblox UI from AI",
     summary:
       "A reusable Roblox UI/UX skill for Claude, Codex and coding agents. It exists for one reason: stop AI from making bad Roblox UI. Reusable guidance for Roblox-native layouts, responsive UI, gameplay HUDs, touch/controller support, motion, debugging, style direction and anti-slop checks.",
     href: "https://github.com/isaiahagi/roblox-ui-skill",
   },
   {
     title: "pixel-portal-icons",
+    tagline: "Pixel icons for Claude Code",
     summary:
       "Not really a skill, but a cool way to train your Claude for this style of icons (Claude Code custom icons).",
     href: "https://github.com/isaiahagi/pixel-portal-icons",
@@ -156,11 +153,55 @@ export const skills: Skill[] = [
   },
 ];
 
-export const craft: { group: string; items: string[] }[] = [
-  { group: "Build", items: ["TypeScript", "JavaScript", "HTML", "React", "Next.js", "Rust", "Python"] },
-  { group: "Design", items: ["CSS", "Figma", "Photopea"] },
-  { group: "Ship", items: ["Cloudflare", "Vercel"] },
-  { group: "AI", items: ["Claude Code", "Codex", "Ollama", "OpenCode", "xAI", "Antigravity"] },
+export type Tool = { name: string; logo: string };
+export const craft: { group: string; items: Tool[] }[] = [
+  {
+    group: "Build",
+    items: [
+      { name: "TypeScript", logo: "typescript" },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "HTML", logo: "html5" },
+      { name: "React", logo: "react" },
+      { name: "Next.js", logo: "nextdotjs" },
+      { name: "Rust", logo: "rust" },
+      { name: "Python", logo: "python" },
+    ],
+  },
+  {
+    group: "Design",
+    items: [
+      { name: "CSS", logo: "css" },
+      { name: "Figma", logo: "figma" },
+      { name: "Photopea", logo: "photopea" },
+    ],
+  },
+  {
+    group: "Ship",
+    items: [
+      { name: "Cloudflare", logo: "cloudflare" },
+      { name: "Vercel", logo: "vercel" },
+    ],
+  },
+  {
+    group: "AI",
+    items: [
+      { name: "Claude Code", logo: "claude" },
+      { name: "Codex", logo: "codex" },
+      { name: "Ollama", logo: "ollama" },
+      { name: "OpenCode", logo: "opencode" },
+      { name: "xAI", logo: "xai" },
+      { name: "Antigravity", logo: "antigravity" },
+    ],
+  },
+  {
+    group: "Games",
+    items: [
+      { name: "Roblox Studio", logo: "roblox" },
+      { name: "Unity", logo: "unity" },
+      { name: "Unreal Engine", logo: "unrealengine" },
+      { name: "Blender", logo: "blender" },
+    ],
+  },
 ];
 
 export const socials: { label: string; handle: string; href: string }[] = [

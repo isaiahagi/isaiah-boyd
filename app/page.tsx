@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { DiscordProfile } from "@/components/discord-profile";
+import { Greeting } from "@/components/greeting";
+import { Logo } from "@/components/logo";
 import { Projects } from "@/components/projects";
-import { about, craft, links, projects, site, socials, work } from "@/lib/content";
+import { Rows, SectionHead } from "@/components/rows";
+import { Arrow } from "@/components/icons";
+import { about, craft, links, projects, site, skills, socials, work } from "@/lib/content";
+
+const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+const logo = (src: string) => <img className="logo" src={src} alt="" width={16} height={16} />;
 
 const collections = [
   { title: "Projects", note: "Things I've built", href: "/#projects" },
@@ -10,66 +18,63 @@ const collections = [
   { title: "Craft", note: "Tools I use", href: "/#craft" },
 ];
 
+const social = { GitHub: "github", X: "x", TikTok: "tiktok" } as const;
+
 export default function Home() {
   return (
     <main>
-      <header className="hero rise" style={{ "--i": 0 } as React.CSSProperties}>
-        <img className="avatar" src="/img/avatar-mii.webp" alt={`${site.name}`} width={72} height={72} />
-        <div>
-          <div className="hello">Hello</div>
-          <h1 className="name">{site.name}</h1>
-          <div className="role">{site.role}</div>
+      <section className="hero">
+        <div className="identity rise" style={rise(0)}>
+          <img className="avatar" src="/img/avatar-mii.webp" alt={site.name} width={56} height={56} />
+          <div>
+            <Greeting />
+            <h1 className="name">{site.name}</h1>
+            <p className="role">{site.role}</p>
+          </div>
         </div>
-      </header>
-
-      <p className="lede rise" style={{ "--i": 1 } as React.CSSProperties}>
-        I work on games in Roblox Studio, Unity and Unreal Engine, and build skills, plugins and MCPs like{" "}
-        <a className="u" href="https://opcoda.cc">
-          Opcoda
-        </a>
-        ,{" "}
-        <a className="u" href="https://brickyard.ch">
-          Brickyard
-        </a>{" "}
-        and{" "}
-        <a className="u" href="https://github.com/isaiahagi/playhead-mcp">
-          playhead-mcp
-        </a>{" "}
-        for people who use AI.
-      </p>
-      <p className="lede rise" style={{ "--i": 2 } as React.CSSProperties}>
-        You can reach me on{" "}
-        <a className="u" href={links.github}>
-          GitHub
-        </a>
-        ,{" "}
-        <a className="u" href={links.x}>
-          X
-        </a>{" "}
-        or{" "}
-        <a className="u" href={links.discord}>
-          Discord
-        </a>
-        . Questions about AI are always welcome.
-      </p>
-
-      <section className="section rise" style={{ "--i": 3 } as React.CSSProperties}>
-        <div className="eyebrow">
-          <span>Collections</span>
-        </div>
-        <ul className="rows">
-          {collections.map(({ title, note, href }) => (
-            <li key={title}>
-              <Link href={href} className="row">
-                <span className="row-title">{title}</span>
-                <span className="row-note">
-                  {note}
-                  <span className="arrow">→</span>
-                </span>
-              </Link>
-            </li>
+        <div className="about rise" style={rise(1)}>
+          <p>
+            I work on games in Roblox Studio, Unity and Unreal Engine, and build skills, plugins and MCPs like{" "}
+            <a className="u" href="https://opcoda.cc">
+              <img className="inline-logo" src="/projects/opcoda.svg" alt="" />
+              Opcoda
+            </a>
+            ,{" "}
+            <a className="u" href="https://brickyard.ch">
+              <img className="inline-logo" src="/projects/brickyard.png" alt="" />
+              Brickyard
+            </a>{" "}
+            and{" "}
+            <a className="u" href="https://github.com/isaiahagi/playhead-mcp">
+              <img className="inline-logo" src="/projects/playhead.svg" alt="" />
+              playhead-mcp
+            </a>{" "}
+            for people who use AI.
+          </p>
+          {about.map((p) => (
+            <p key={p}>{p}</p>
           ))}
-        </ul>
+          <p>
+            You can reach me on{" "}
+            <a className="u" href={links.github}>
+              GitHub
+            </a>
+            ,{" "}
+            <a className="u" href={links.x}>
+              X
+            </a>{" "}
+            or{" "}
+            <a className="u" href={links.discord}>
+              Discord
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="section rise" style={rise(2)}>
+        <SectionHead title="Collections" />
+        <Rows items={collections.map((c) => ({ key: c.title, label: c.title, meta: c.note, href: c.href }))} />
       </section>
 
       <section id="projects" className="section">
@@ -77,47 +82,47 @@ export default function Home() {
       </section>
 
       <section id="work" className="section">
-        <div className="eyebrow">
-          <span>Experience</span>
-        </div>
-        <ul className="rows">
-          {work.map(({ org, title, href }) => (
-            <li key={org}>
-              <a href={href} className="row">
-                <span className="row-title">{org}</span>
-                <span className="row-note">
-                  {title}
-                  <span className="arrow">↗</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <SectionHead title="Experience" />
+        <Rows
+          items={work.map((w) => ({ key: w.org, label: (
+              <>
+                {logo(w.logo)}
+                {w.org}
+              </>
+            ), meta: w.title, href: w.href }))}
+        />
       </section>
 
-      <section id="about" className="section">
-        <div className="eyebrow">
-          <span>About</span>
-        </div>
-        {about.map((p, i) => (
-          <p key={p} className="lede" style={{ fontSize: 16, marginTop: i ? 14 : 0, color: "var(--muted)" }}>
-            {p}
-          </p>
-        ))}
+      <section id="skills" className="section">
+        <SectionHead
+          title="Skills"
+          more={
+            <Link href="/skills" className="more">
+              All skills <Arrow />
+            </Link>
+          }
+        />
+        <Rows
+          items={skills.map((s) => ({
+            key: s.title,
+            label: s.title,
+            meta: s.tagline,
+            href: s.href,
+          }))}
+        />
       </section>
 
       <section id="craft" className="section">
-        <div className="eyebrow">
-          <span>Craft</span>
-        </div>
+        <SectionHead title="Craft" />
         <div className="craft">
           {craft.map(({ group, items }) => (
             <div key={group} className="craft-group">
-              <span className="craft-label">{group}</span>
+              <h3>{group}</h3>
               <div className="chips">
-                {items.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
+                {items.map(({ name, logo }) => (
+                  <span key={name} className="chip">
+                    <Logo name={logo} size={16} />
+                    {name}
                   </span>
                 ))}
               </div>
@@ -128,23 +133,21 @@ export default function Home() {
       </section>
 
       <section id="contact" className="section">
-        <div className="eyebrow">
-          <span>Elsewhere</span>
-        </div>
+        <SectionHead title="Elsewhere" />
         <DiscordProfile />
-        <ul className="rows" style={{ marginTop: 20 }}>
-          {socials.map(({ label, handle, href }) => (
-            <li key={label}>
-              <a href={href} className="row">
-                <span className="row-title">{label}</span>
-                <span className="row-note">
-                  {handle}
-                  <span className="arrow">↗</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Rows
+          items={socials.map(({ label, handle, href }) => ({
+            key: label,
+            label: (
+              <>
+                <Logo name={social[label as keyof typeof social]} size={16} brand={false} className="logo" />
+                {label}
+              </>
+            ),
+            meta: handle,
+            href,
+          }))}
+        />
       </section>
     </main>
   );

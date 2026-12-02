@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Dither } from "@/components/dither";
+import { Sky } from "@/components/sky";
 import { SiteNav } from "@/components/site-nav";
 import { site, socials } from "@/lib/content";
 import "./globals.css";
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <Dither />
+        <Sky />
         <div className="shell">
           <SiteNav />
           {children}
