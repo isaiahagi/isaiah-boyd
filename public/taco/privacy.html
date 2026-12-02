@@ -14,7 +14,7 @@
 <main>
   <p><a href="/taco/">&larr; Taco BOMBs</a></p>
   <h1>Taco BOMBs Privacy Policy</h1>
-  <p class="updated">Last updated: November 28, 2026</p>
+  <p class="updated">Last updated: November 29, 2026</p>
 
   <p>Taco BOMBs (&quot;the game&quot;) is made by Isaiah Boyd and published by The Big Theory (&quot;we&quot;, &quot;us&quot;). This policy covers the game and these web pages (isaiahboyd.xyz/taco): what information they use, why, who gets it, and what you can do about it. Questions and requests go to <a href="mailto:contact@isaiahboyd.xyz">contact@isaiahboyd.xyz</a>.</p>
 
@@ -24,7 +24,8 @@
     <li>There are no ads. We don&apos;t sell your information or share it for advertising.</li>
     <li>Voice chat is sent live to the players in your room. We don&apos;t record it.</li>
     <li>Your coins, cosmetics and settings stay on your headset.</li>
-    <li>Playing online shares some information with others in your room, including your headset&apos;s device ID with the player hosting it.</li>
+    <li>Playing online shares some information with others in your room, including a scrambled (hashed) form of your headset&apos;s device ID with the player hosting it.</li>
+    <li>The game checks for cheating. If it catches someone, or a player reports someone, our server stores scrambled IDs and what happened, so cheaters can be banned.</li>
   </ul>
 
   <h2>Saved on your headset</h2>
@@ -34,7 +35,7 @@
     <li>Settings such as turning, gore, voice chat and microphone</li>
     <li>Your Taco coins, the cosmetics you own and wear, and the date of your last daily bonus</li>
     <li>Your Taco Poll answers and, if your headset provides no device ID, a random ID made for the poll</li>
-    <li>If you have hosted rooms: the player IDs and device IDs banned from them</li>
+    <li>If you have hosted rooms: the player IDs and hashed device IDs banned from them</li>
   </ul>
 
   <h2>Playing online</h2>
@@ -45,8 +46,18 @@
     <li>your head and hand movements, throws, mode votes, eliminations and scores</li>
     <li>your voice, if your microphone is on</li>
   </ul>
-  <p>The host&apos;s headset also receives your headset&apos;s device ID. The host&apos;s game uses it, together with your player ID, to remove players and to keep banned players out of that host&apos;s rooms. A ban list is saved on the host&apos;s headset.</p>
+  <p>The host&apos;s headset also receives a hashed form of your headset&apos;s device ID (a one-way scramble, not the ID itself), your game version and the result of the game&apos;s integrity check (whether the game on your headset appears to be modified). The host&apos;s game uses these, together with your player ID, to keep out modified games, to remove players and to keep banned players out of that host&apos;s rooms. A ban list is saved on the host&apos;s headset.</p>
   <p>Other players can see and hear what happens in a room, and may record or photograph it.</p>
+
+  <h2>Anti-cheat, reports and bans</h2>
+  <p>To keep the game fair, the host&apos;s game checks what every player in the room does, such as how fast they move and throw, and whether requests are possible in the real game. It may warn staff, kick or ban a player who looks like they are cheating. Players can also vote to kick someone for 5 minutes.</p>
+  <ul>
+    <li><b>Integrity check:</b> on your headset, the game checks whether its own files have been changed or whether cheat or mod tools are loaded. A modified game can&apos;t play online. If the check fails, the game sends our server hashed IDs, the check result and the game version. Nothing about your other apps is sent.</li>
+    <li><b>Anti-cheat reports:</b> when the game removes a player for cheating, the host&apos;s game sends our server hashed IDs of that player and of the host, the player&apos;s in-game name, what was detected, a hashed room ID, the game version and the time. Staff review these reports and may ban the player from all rooms.</li>
+    <li><b>Player reports:</b> if you report someone from the PLAYERS page, the game sends our server their hashed player ID and in-game name, your hashed IDs, a hashed room ID, the game version and the time. Staff use reports to decide on bans.</li>
+    <li><b>Bans:</b> our server keeps a list of hashed IDs that are banned from all rooms. Every copy of the game downloads this list (it contains no names), and a banned headset can&apos;t play online.</li>
+  </ul>
+  <p>For all of these, our server also stores a hashed form of the sender&apos;s network IP address, to limit spam and to tell different hosts apart. &quot;Hashed&quot; means scrambled one way: we can match the same ID again, but we can&apos;t turn it back into your real player ID, device ID or IP address. To appeal a ban, email <a href="mailto:contact@isaiahboyd.xyz">contact@isaiahboyd.xyz</a> with your in-game name.</p>
 
   <h2>Voice chat</h2>
   <p>Voice chat runs on Vivox, a Unity service. If you allow microphone access, your voice is sent live to other players in your room, and sounds louder the closer you are. We don&apos;t record or save it. Unity processes the audio and your player ID to deliver it.</p>
@@ -73,7 +84,7 @@
   <h2>Why we use it</h2>
   <ul>
     <li><b>To run the game:</b> online rooms, voice chat and the Taco Hat check.</li>
-    <li><b>To keep rooms safe and fair:</b> removing and banning players, filtering names and limiting abuse. This is our legitimate interest and yours.</li>
+    <li><b>To keep rooms safe and fair:</b> anti-cheat checks, the integrity check, reports, removing and banning players, filtering names and limiting abuse. This is our legitimate interest and yours.</li>
     <li><b>Because you chose to:</b> allowing the microphone, voting in the poll, claiming the hat or contacting us. You can stop at any time.</li>
     <li><b>To fix problems and follow the law.</b></li>
   </ul>
@@ -84,7 +95,7 @@
     <table>
       <tr><th>Company</th><th>For</th><th>Their policy</th></tr>
       <tr><td>Unity</td><td>Sign-in, online rooms, voice chat, game engine</td><td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Player privacy policy</a></td></tr>
-      <tr><td>Cloudflare</td><td>Poll and hat server, these web pages</td><td><a href="https://www.cloudflare.com/privacypolicy/">Privacy policy</a></td></tr>
+      <tr><td>Cloudflare</td><td>Poll, hat and anti-cheat server, these web pages</td><td><a href="https://www.cloudflare.com/privacypolicy/">Privacy policy</a></td></tr>
       <tr><td>Discord</td><td>Our community and hat claims</td><td><a href="https://discord.com/privacy">Privacy policy</a></td></tr>
       <tr><td>LIV</td><td>Recording camera</td><td><a href="https://www.liv.tv/legal/privacy-policy">Privacy policy</a></td></tr>
       <tr><td>Meta</td><td>Store and headset</td><td><a href="https://www.meta.com/legal/privacy-policy/">Privacy policy</a></td></tr>
@@ -97,6 +108,8 @@
     <li><b>On your headset:</b> until you clear the game&apos;s data or uninstall it. A host&apos;s ban list stays on the host&apos;s headset in the same way. If your headset backs up app data to the cloud, you manage that in its settings.</li>
     <li><b>Poll votes:</b> until we delete that poll&apos;s data, or you ask and we can identify yours.</li>
     <li><b>Hat claims:</b> until you ask us to delete yours, or you claim a different name (which replaces the old one).</li>
+    <li><b>Anti-cheat reports, player reports and integrity-check results:</b> deleted after 90 days.</li>
+    <li><b>Bans:</b> until lifted, or until the end date set for the ban. Expired bans are deleted.</li>
     <li><b>Messages to us:</b> as long as we need them to deal with your request.</li>
     <li><b>Information held by the companies above:</b> as set out in their policies.</li>
   </ul>
@@ -105,7 +118,7 @@
   <ul>
     <li>Uninstall the game to remove what it saved on your headset.</li>
     <li>Email <a href="mailto:contact@isaiahboyd.xyz">contact@isaiahboyd.xyz</a> to ask for a copy of information we hold about you, or to correct or delete it. For a hat claim, include your Discord username and in-game name.</li>
-    <li>Player IDs and poll votes aren&apos;t linked to your name, so we may not be able to tell which are yours. We may ask for details to find them, and we&apos;ll tell you what we can and can&apos;t do.</li>
+    <li>Player IDs, poll votes and most anti-cheat records aren&apos;t linked to your name, so we may not be able to tell which are yours. We may ask for details to find them, and we&apos;ll tell you what we can and can&apos;t do.</li>
   </ul>
   <p>Depending on where you live, for example in the European Economic Area, the United Kingdom or California, you may also have the right to object to or limit some uses, to receive your information in a portable form, and to complain to your data protection authority. We don&apos;t sell or share personal information as California law defines those words, and we won&apos;t treat you differently for using your rights.</p>
 
@@ -124,7 +137,8 @@
   Discord: <a href="https://discord.gg/Nbc9qzFpxy">discord.gg/Nbc9qzFpxy</a></p>
 
   <footer>
-    <p><a href="/taco/">Taco BOMBs</a> &middot; <a href="/taco/terms">Terms of Service</a></p>
+    <p><a href="/taco/">Taco BOMBs</a> &middot; <a href="/taco/terms">Terms of Service</a> &middot; <a href="/taco/licenses">Open-source licenses</a></p>
+    <p>&copy; 2026 The Big Theory</p>
   </footer>
 </main>
 </body>
