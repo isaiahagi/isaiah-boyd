@@ -3,13 +3,8 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <main>
-      <h1>Page not found</h1>
-      <p>
-        That page doesn&apos;t exist.{" "}
-        <Link href="/">
-          Back home
-        </Link>
-      </p>
+      <h1>Not found</h1>
+      <Link href="/">Back home</Link>
     </main>
   );
 }

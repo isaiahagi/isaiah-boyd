@@ -1,27 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { discord, site } from "@/lib/content";
-
-type LanyardUser = {
-  username: string;
-  avatar: string | null;
-  avatar_decoration_data: { asset: string } | null;
-};
+import { discord } from "@/lib/content";
 
 type Status = "online" | "idle" | "dnd" | "offline";
 
 type LanyardResponse = {
   success: boolean;
-  data?: { discord_user: LanyardUser; discord_status: Status };
+  data?: {
+    discord_user: {
+      username: string;
+      global_name: string | null;
+      avatar: string | null;
+      avatar_decoration_data: { asset: string } | null;
+    };
+    discord_status: Status;
+  };
 };
 
 const statusText: Record<Status, string> = { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" };
 
 const cdn = "https://cdn.discordapp.com";
 
-/** The top of the page: my live Discord avatar, decoration and status next to my name. */
-export function HeroIdentity() {
+/** My live Discord avatar, decoration, name and status. Links to my profile. */
+export function DiscordProfile() {
   const [data, setData] = useState<LanyardResponse["data"]>();
 
   useEffect(() => {
@@ -38,40 +40,41 @@ export function HeroIdentity() {
 
   const user = data?.discord_user;
   const username = user?.username ?? discord.username;
+  const displayName = user ? (user.global_name ?? user.username) : discord.displayName;
   const avatar = user ? user.avatar : discord.avatar;
   // null means the decoration was taken off, so don't fall back to the saved one
   const decoration = user ? user.avatar_decoration_data?.asset : discord.decoration;
   const status = data?.discord_status;
 
   return (
-    <>
+    <a className="profile" href={`https://discord.com/users/${discord.id}`}>
       {/* Discord draws decorations at 1.2x the avatar, centered on it */}
-      <div className="avatar-wrap">
+      <span className="avatar-wrap">
         <img
           className="avatar"
           src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=128` : `${cdn}/embed/avatars/0.png`}
-          alt={`${site.name} on Discord`}
-          width={72}
-          height={72}
+          alt=""
+          width={56}
+          height={56}
         />
         {decoration && (
           <img
             className="avatar-deco"
-            src={`${cdn}/avatar-decoration-presets/${decoration}.png?size=240&passthrough=true`}
+            src={`${cdn}/avatar-decoration-presets/${decoration}.png?size=160&passthrough=true`}
             alt=""
-            width={86}
-            height={86}
+            width={67}
+            height={67}
           />
         )}
-      </div>
-      <div>
-        <h1 className="name">{site.name}</h1>
-        <p className="role">{site.role}</p>
-        <p className="status" data-s={status ?? "offline"}>
-          <i />
-          {status ? statusText[status] : "Discord"} · {username}
-        </p>
-      </div>
-    </>
+        {status && <i className="dot" data-s={status} />}
+      </span>
+      <span className="who">
+        <strong>{displayName}</strong>
+        <span>
+          @{username}
+          {status && ` · ${statusText[status]}`}
+        </span>
+      </span>
+    </a>
   );
 }
