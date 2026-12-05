@@ -123,3 +123,55 @@ a:focus-visible {
   color: #9a9aa2;
   font-size: 0.875rem;
 }
+
+/* The animated meadow fills the screen behind the home page. */
+.meadow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #0b1630 url("/meadow/poster.jpg") center / cover no-repeat;
+}
+
+.meadow iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Name and profile sit in the open sky, clear of the moon (which starts about a third of the way down). */
+main.home {
+  justify-content: flex-start;
+  gap: 20px;
+  padding-top: clamp(24px, 5vh, 72px);
+}
+
+.home h1 {
+  text-shadow: 0 2px 24px rgb(4 10 30 / 0.8);
+}
+
+.home .profile {
+  background: rgb(8 12 24 / 0.72);
+  border-color: rgb(170 195 255 / 0.18);
+}
+
+.home .profile:hover {
+  background: rgb(14 20 38 / 0.86);
+  border-color: rgb(170 195 255 / 0.4);
+}
+
+@media (max-height: 600px) {
+  main.home {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .home h1 {
+    font-size: 1.75rem;
+  }
+
+  .home .profile {
+    padding-block: 6px;
+  }
+}

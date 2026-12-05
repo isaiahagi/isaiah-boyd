@@ -1,0 +1,2 @@
+# Unity web build files must reach the browser byte for byte
+public/meadow/Build/* -text
