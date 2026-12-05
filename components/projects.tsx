@@ -94,6 +94,11 @@ export function Projects({ items }: { items: Project[] }) {
                       <GlobeIcon />
                     </a>
                   )}
+                  {p.discord && (
+                    <a href={p.discord} target="_blank" rel="noreferrer" aria-label={`${p.title} Discord`} title="Discord">
+                      <Logo name="discord" size={16} brand={false} />
+                    </a>
+                  )}
                   {p.repo && (
                     <a href={p.repo} target="_blank" rel="noreferrer" aria-label={`${p.title} on GitHub`} title="GitHub">
                       <Logo name="github" size={16} brand={false} />

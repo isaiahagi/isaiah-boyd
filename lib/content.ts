@@ -28,7 +28,10 @@ export type Role = {
   logo: string;
 };
 
+const courtwork = "https://www.meta.com/en-gb/experiences/courtwork-vr/1432852949919646/";
+
 export const work: Role[] = [
+  { org: "Courtwork", title: "Comic book basketball VR game", href: courtwork, logo: "/projects/courtwork.png" },
   { org: "Coder Social", title: "Software Engineer & Head of Design", href: "https://codersocial.com", logo: "/work/codersocial.png" },
   { org: "BB Heroes VR", title: "Head Developer · 3D Modeler · Unity Developer", href: "https://bbheroesvr.com", logo: "/work/bbheroes.png" },
   { org: "Dusk Bot", title: "Contributor", href: "https://dusk.bot", logo: "/work/dusk.png" },
@@ -42,9 +45,18 @@ export type Project = {
   image?: string; // preview shown on hover and in the grid
   site?: string;
   repo?: string;
+  discord?: string;
 };
 
 export const projects: Project[] = [
+  {
+    title: "Courtwork",
+    tagline: "Comic book basketball in VR",
+    summary: "A basketball VR game for Meta Quest with realistic gameplay and a comic book design.",
+    logo: "/projects/courtwork.png",
+    site: courtwork,
+    discord: "https://discord.gg/courtworkvr",
+  },
   {
     title: "Opcoda",
     tagline: "A home for local models",
