@@ -4,13 +4,14 @@
   "description": "Source for isaiahboyd.xyz",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/learnai.mjs && next build",
+    "build": "node scripts/learnai.mjs && next build && node scripts/fix-export.mjs",
     "learnai": "node scripts/learnai.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
+    "lucide-react": "^1.88.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
