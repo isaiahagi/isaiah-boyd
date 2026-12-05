@@ -1,7 +1,8 @@
 # isaiahboyd.xyz
 
 My personal site. Next.js (static export), React, TypeScript and a little Tailwind CSS. Plain browser
-styles in Times New Roman. The Discord profile loads from [Lanyard](https://github.com/Phineas/lanyard).
+styles in Times New Roman. The Discord profile loads from [Lanyard](https://github.com/Phineas/lanyard) and the contribution
+graph from [github-contributions-api](https://github.com/grubersjoe/github-contributions-api).
 
 ## Develop
 
@@ -25,7 +26,7 @@ a link preview card. After adding a link, run `npm run learnai -- --embeds` to s
 
 ```
 app/          layout, home page, 404, share image, global styles
-components/   Discord profile
+components/   Discord profile, GitHub contribution graph
 lib/          page content
 public/       images, and the Learn AI guide in public/learnai (markdown)
 scripts/      builds the Learn AI pages from the markdown

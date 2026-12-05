@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { discord, site } from "@/lib/content";
-import { Greeting } from "./greeting";
 
 type LanyardUser = {
   username: string;
@@ -52,21 +51,20 @@ export function HeroIdentity() {
           className="avatar"
           src={avatar ? `${cdn}/avatars/${discord.id}/${avatar}.png?size=128` : `${cdn}/embed/avatars/0.png`}
           alt={`${site.name} on Discord`}
-          width={56}
-          height={56}
+          width={72}
+          height={72}
         />
         {decoration && (
           <img
             className="avatar-deco"
             src={`${cdn}/avatar-decoration-presets/${decoration}.png?size=240&passthrough=true`}
             alt=""
-            width={67}
-            height={67}
+            width={86}
+            height={86}
           />
         )}
       </div>
       <div>
-        <Greeting />
         <h1 className="name">{site.name}</h1>
         <p className="role">{site.role}</p>
         <p className="status" data-s={status ?? "offline"}>
