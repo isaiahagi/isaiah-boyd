@@ -418,3 +418,97 @@ footer {
     font-size: 1.35rem;
   }
 }
+
+/* research paper: one centered reading column */
+
+.paper {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.paper article > * + * {
+  margin-top: 1rem;
+}
+
+.paper h1 {
+  margin-bottom: 0;
+  padding-bottom: 0.6rem;
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.paper h1 + p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.paper h2 {
+  margin: 2.5rem 0 0;
+}
+
+.paper h3 {
+  margin: 1.75rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.paper ul,
+.paper ol {
+  padding-left: 1.35rem;
+}
+
+.paper ul {
+  list-style: disc;
+}
+
+.paper li + li {
+  margin-top: 0.4rem;
+}
+
+.paper li::marker {
+  color: var(--muted);
+}
+
+.paper .eq {
+  padding: 0.6rem 1rem;
+  border-left: 2px solid var(--rule);
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.paper .table {
+  overflow-x: auto;
+}
+
+.paper table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper th,
+.paper td {
+  padding: 0.4rem 1rem 0.4rem 0;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rule);
+}
+
+.paper th {
+  font-weight: 600;
+}
+
+@media (max-width: 34rem) {
+  .paper {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+
+  .paper h1 {
+    font-size: 1.5rem;
+  }
+}

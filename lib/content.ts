@@ -34,6 +34,8 @@ export type Paper = {
   title: string;
   file: string;
   summary: string;
+  /** A page on this site, when the paper is also published here. */
+  page?: string;
 };
 
 /** Technical reports from the `cpu` project, in isaiahagi/cpu/papers. Self-published, not peer reviewed. */
@@ -47,6 +49,7 @@ export const papers: Paper[] = [
   {
     title: "Why Small AI Models Are Slow on Ordinary CPUs: A Memory Bandwidth Study",
     file: "01-memory-bandwidth-limits.md",
+    page: "/research",
     summary:
       "Derives a memory-bandwidth ceiling on token generation speed and measures it on a Ryzen 7 5700G with DDR4-3200: about 38 to 42 GB/s of read bandwidth at two to three threads. For dense 2 to 4 GB models this caps decoding at roughly 10 to 20 tokens per second. Reviews four published routes around the limit (fewer bits per weight, sparse activation, speculative decoding and weight skipping) and states one untested hypothesis about combining speculation with sparsity.",
   },

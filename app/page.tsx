@@ -53,7 +53,7 @@ export default function Home() {
                 </span>
                 <span className="text">{paper.summary}</span>
                 <span className="links">
-                  <a href={paperUrl(paper.file)}>Paper</a>
+                  {paper.page ? <Link href={paper.page}>Read the paper</Link> : <a href={paperUrl(paper.file)}>Paper</a>}
                   <a href={`https://github.com/${paperInfo.repo}`}>Code and data</a>
                 </span>
               </li>
