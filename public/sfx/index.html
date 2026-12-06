@@ -83,7 +83,7 @@
   .error { color: #ff8a65; }
   .retry { display: block; margin-top: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 13px; }
 
-  @media (max-width: 480px) { .you { max-width: 90%; } }
+  @media (max-width: 480px) { .you { max-width: 90%; } .bar { gap: 6px; } fieldset span { padding: 4px 7px; font-size: 12px; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -112,6 +112,11 @@
             <label><input type="radio" name="seconds" value="2"><span>2s</span></label>
             <label><input type="radio" name="seconds" value="4" checked><span>4s</span></label>
             <label><input type="radio" name="seconds" value="8"><span>8s</span></label>
+          </fieldset>
+          <fieldset aria-label="Quality">
+            <label title="Quickest"><input type="radio" name="mode" value="fast" checked><span>Fast</span></label>
+            <label title="More steps, about 5 times slower"><input type="radio" name="mode" value="detailed"><span>Detailed</span></label>
+            <label title="Follows the prompt harder. Slowest and louder"><input type="radio" name="mode" value="punchy"><span>Punchy</span></label>
           </fieldset>
           <button id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
         </div>
@@ -274,7 +279,7 @@
     }
   }
 
-  async function ask(text, seconds, reply) {
+  async function ask(text, seconds, mode, reply) {
     busy = true; update();
     const say = el("div", { className: "thinking" });
     reply.replaceChildren(say);
@@ -293,18 +298,18 @@
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: text, seconds }),
+        body: JSON.stringify({ prompt: text, seconds, mode }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong.");
       const { card, start } = await player(await res.blob());
       clearInterval(timer);
-      reply.replaceChildren(el("div", { textContent: "Here's your " + seconds + "-second clip, made in " + Math.max(1, Math.round((Date.now() - started) / 1000)) + "s." }), card);
+      reply.replaceChildren(el("div", { textContent: "Here's your " + seconds + "-second " + mode + " clip, made in " + Math.max(1, Math.round((Date.now() - started) / 1000)) + "s." }), card);
       start();
     } catch (error) {
       clearInterval(timer);
       const message = error instanceof TypeError ? "I couldn't reach the server." : error.message;
       const retry = el("button", { type: "button", className: "retry", textContent: "Try again" });
-      retry.onclick = () => { if (!busy) { wake(); ask(text, seconds, reply); } };
+      retry.onclick = () => { if (!busy) { wake(); ask(text, seconds, mode, reply); } };
       reply.replaceChildren(el("div", { className: "error", textContent: message }), retry);
     } finally {
       busy = false; update(); toBottom();
@@ -330,7 +335,9 @@
     if (send.disabled) return;
     wake();
     const text = prompt.value.trim();
-    const seconds = Number(new FormData(form).get("seconds"));
+    const choices = new FormData(form);
+    const seconds = Number(choices.get("seconds"));
+    const mode = choices.get("mode");
     const reply = el("div", { className: "body" });
     app.classList.remove("empty");
     thread.append(
@@ -338,7 +345,7 @@
       el("div", { className: "msg bot" }, el("div", { className: "avatar", textContent: "w:" }), reply));
     trim();
     prompt.value = "";
-    ask(text, seconds, reply);
+    ask(text, seconds, mode, reply);
   });
 
   const status = (online) => {

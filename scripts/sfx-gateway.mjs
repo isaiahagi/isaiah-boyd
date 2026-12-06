@@ -13,9 +13,17 @@ if (!SFX_KEY || SFX_KEY.length < 32 || !SFX_CLI || !SFX_MODEL) {
   process.exit(1);
 }
 
-const MAX_WAITING = 3; // including the one being generated
 const MAX_SECONDS = 8;
+// seconds: roughly how long this PC takes for an 8 second clip
+const MODES = {
+  fast: { seconds: 6, args: [] },
+  detailed: { seconds: 25, args: ["--num-inference-steps", "50"] },
+  punchy: { seconds: 38, args: ["--num-inference-steps", "50", "--request-option", "guidance_scale=4"] },
+};
+// the Worker gives up after 95 seconds, so don't accept work that would take longer than this
+const MAX_BACKLOG = 80;
 let waiting = 0;
+let backlog = 0;
 let queue = Promise.resolve();
 
 const send = (res, status, body) => {
@@ -38,13 +46,14 @@ async function readJson(req) {
   return JSON.parse(body);
 }
 
-async function generate(prompt, seconds) {
+async function generate(prompt, seconds, mode) {
   const out = join(tmpdir(), `sfx-${randomUUID()}.wav`);
   // an argument array, no shell: the prompt can't become a command
   const args = [
     "--task", "gen", "--family", "stable_audio", "--model", SFX_MODEL,
     "--backend", "vulkan", "--threads", "8",
     "--text", prompt, "--duration-seconds", String(seconds), "--out", out,
+    ...MODES[mode].args,
   ];
   try {
     await new Promise((resolve, reject) => {
@@ -74,20 +83,25 @@ createServer(async (req, res) => {
     if (!Number.isInteger(seconds) || seconds < 1 || seconds > MAX_SECONDS) {
       return send(res, 400, { error: `Length must be 1 to ${MAX_SECONDS} seconds.` });
     }
-    if (waiting >= MAX_WAITING) return send(res, 429, { error: "The queue is full. Try again in a minute." });
+    const mode = input.mode ?? "fast";
+    if (!Object.hasOwn(MODES, mode)) return send(res, 400, { error: "Unknown mode." });
+    const cost = MODES[mode].seconds;
+    if (backlog + cost > MAX_BACKLOG) return send(res, 429, { error: "The queue is full. Try again in a minute." });
 
     waiting++;
-    const job = queue.then(async () => (res.destroyed ? null : generate(prompt, seconds)));
+    backlog += cost;
+    const job = queue.then(async () => (res.destroyed ? null : generate(prompt, seconds, mode)));
     queue = job.catch(() => {});
     try {
       const started = Date.now();
       const wav = await job;
       if (!wav) return;
-      console.log(`generated ${seconds}s in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+      console.log(`generated ${seconds}s ${mode} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
       res.writeHead(200, { "Content-Type": "audio/wav", "Content-Length": wav.length, "Cache-Control": "no-store" });
       res.end(wav);
     } finally {
       waiting--;
+      backlog -= cost;
     }
   } catch (error) {
     console.error("generation failed:", error.code ?? error.signal ?? "unknown");
