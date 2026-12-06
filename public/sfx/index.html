@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>whiplash-1:flash · sound effects tester</title>
+<meta name="description" content="Type a sound, hear it. A test page for whiplash-1:flash. Powered by Stability AI.">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#0a0a0a; --card:#141414; --line:#2e2e2e; --text:#f4f4f4; --muted:#9a9a9a; --hot:#d7ff3f; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; min-height: 100dvh;
+    display: flex; flex-direction: column; padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); }
+  main { width: 100%; max-width: 680px; margin: auto; padding: 32px 0; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
+  #status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--muted); }
+  #status.on::before { background: var(--hot); }
+  #status.off::before { background: #ff5c47; }
+  h1 { font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.04em; font-weight: 900; text-transform: uppercase; margin: 20px 0 28px; }
+  h1 span { color: var(--hot); }
+  form { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
+  form:focus-within { border-color: var(--hot); }
+  textarea { width: 100%; background: none; border: 0; outline: 0; resize: none; color: inherit; font: inherit; font-size: 18px;
+    min-height: 56px; max-height: 160px; padding: 4px 6px; }
+  textarea::placeholder { color: #6b6b6b; }
+  .bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  fieldset { border: 0; display: flex; gap: 6px; }
+  fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+  fieldset span, .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer; background: none; color: var(--muted); }
+  fieldset input:checked + span { background: var(--text); border-color: var(--text); color: var(--bg); }
+  fieldset input:focus-visible + span, button:focus-visible, a:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+  #count { margin-left: auto; font-size: 12px; color: var(--muted); }
+  #go { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--hot); color: #111; font-size: 22px; font-weight: 900; cursor: pointer; }
+  #go:disabled { background: var(--line); color: var(--muted); cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .chip:hover { color: var(--text); border-color: var(--muted); }
+  #note { min-height: 24px; font-size: 14px; color: var(--muted); }
+  #note.error { color: #ff7a68; }
+  ol { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
+  li { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--card); }
+  li p { overflow-wrap: anywhere; margin-bottom: 10px; }
+  .row { display: flex; gap: 12px; align-items: center; }
+  audio { flex: 1; min-width: 0; height: 36px; }
+  a { color: var(--text); }
+  footer { max-width: 680px; margin: 0 auto; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header class="mono">
+    <span>whiplash-1:flash</span>
+    <span id="status" role="status">checking…</span>
+  </header>
+  <h1>Type a sound.<br><span>Hear it.</span></h1>
+
+  <form id="form">
+    <label for="prompt" hidden>Describe a sound</label>
+    <textarea id="prompt" maxlength="200" rows="2" placeholder="Describe a sound effect…" required></textarea>
+    <div class="bar">
+      <fieldset aria-label="Length">
+        <label><input type="radio" name="seconds" value="2"><span>2s</span></label>
+        <label><input type="radio" name="seconds" value="4" checked><span>4s</span></label>
+        <label><input type="radio" name="seconds" value="8"><span>8s</span></label>
+      </fieldset>
+      <span id="count" class="mono">0/200</span>
+      <button id="go" type="submit" aria-label="Generate sound" disabled>↑</button>
+    </div>
+  </form>
+
+  <div class="chips">
+    <button type="button" class="chip" data-p="basketball bouncing on a hardwood court, empty gym">Basketball bounce</button>
+    <button type="button" class="chip" data-p="heavy wooden door slamming shut, close microphone">Door slam</button>
+    <button type="button" class="chip" data-p="short bright confirmation chime, clean, no reverb">UI chime</button>
+    <button type="button" class="chip" data-p="light rain on a metal roof, distant thunder">Rain on metal</button>
+  </div>
+
+  <p id="note" aria-live="polite">English prompts only. A clip takes a little while.</p>
+  <ol id="results"></ol>
+</main>
+
+<footer>
+  <p><strong>Powered by Stability AI.</strong> This is Stable Audio 3 Small SFX, unchanged, under the name whiplash-1:flash.</p>
+  <p>By generating you agree to the <a href="https://github.com/isaiahagi/whiplash/blob/main/licenses/MODEL-TERMS.md">model terms</a>.
+    Prompts are sent to a home computer to make the sound. <a href="https://github.com/isaiahagi/whiplash">GitHub</a></p>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), prompt = $("prompt"), go = $("go"), note = $("note"), results = $("results");
+  let busy = false;
+
+  const update = () => {
+    $("count").textContent = prompt.value.length + "/200";
+    go.disabled = busy || prompt.value.trim().length < 3;
+  };
+  const say = (text, error) => { note.textContent = text; note.className = error ? "error" : ""; };
+
+  prompt.addEventListener("input", update);
+  prompt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+  document.querySelectorAll(".chip").forEach((chip) =>
+    chip.addEventListener("click", () => { prompt.value = chip.dataset.p; update(); prompt.focus(); }));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (go.disabled) return;
+    const text = prompt.value.trim();
+    const seconds = Number(new FormData(form).get("seconds"));
+    busy = true; update();
+    const started = Date.now();
+    const timer = setInterval(() => say("Generating… " + Math.round((Date.now() - started) / 1000) + "s"), 500);
+    say("Generating…");
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: text, seconds }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong.");
+      add(text, URL.createObjectURL(await res.blob()));
+      clearInterval(timer);
+      say("Done in " + Math.round((Date.now() - started) / 1000) + "s.");
+    } catch (error) {
+      clearInterval(timer);
+      say(error instanceof TypeError ? "Couldn't reach the server." : error.message, true);
+    } finally {
+      busy = false; update();
+    }
+  });
+
+  function add(text, url) {
+    const li = document.createElement("li");
+    const p = document.createElement("p");
+    const row = document.createElement("div");
+    const audio = document.createElement("audio");
+    const link = document.createElement("a");
+    p.textContent = text;
+    row.className = "row";
+    audio.controls = true;
+    audio.src = url;
+    link.href = url;
+    link.download = "whiplash-" + Date.now() + ".wav";
+    link.textContent = "Save";
+    row.append(audio, link);
+    li.append(p, row);
+    results.prepend(li);
+    audio.play().catch(() => {});
+    while (results.children.length > 6) {
+      URL.revokeObjectURL(results.lastChild.querySelector("audio").src);
+      results.lastChild.remove();
+    }
+  }
+
+  fetch("/api/status").then((r) => r.json()).then((s) => {
+    $("status").textContent = s.online ? "generator online" : "generator offline";
+    $("status").className = s.online ? "on" : "off";
+  }).catch(() => { $("status").textContent = "generator offline"; $("status").className = "off"; });
+
+  update();
+</script>
+</body>
+</html>

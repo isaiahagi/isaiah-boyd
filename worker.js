@@ -87,6 +87,68 @@ async function visitors(request, env, url) {
   return Response.json({ count }, { headers: { "Cache-Control": "no-store" } });
 }
 
+const SFX_HOST = "sfx.isaiahboyd.xyz";
+
+const noStore = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+// Forwards to the gateway on the home PC (scripts/sfx-gateway.mjs), which does the generating.
+function gateway(env, path, init = {}, timeout = 95_000) {
+  return fetch(env.SFX_ORIGIN + path, {
+    ...init,
+    headers: { ...init.headers, "x-sfx-key": env.SFX_KEY },
+    signal: AbortSignal.timeout(timeout),
+  });
+}
+
+async function sfx(request, env, url) {
+  const ready = env.SFX_ORIGIN && env.SFX_KEY;
+
+  if (url.pathname === "/api/status" && request.method === "GET") {
+    const online = ready && (await gateway(env, "/health", {}, 6000).then((r) => r.ok, () => false));
+    return noStore({ online: Boolean(online) });
+  }
+  if (url.pathname !== "/api/generate") return noStore({ error: "Not found." }, 404);
+  if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
+  // only the page itself may ask for sounds
+  if (request.headers.get("Origin") !== url.origin) return noStore({ error: "Forbidden." }, 403);
+  if (Number(request.headers.get("Content-Length")) > 2000) return noStore({ error: "Request too large." }, 413);
+
+  const { success } = await env.SFX_LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" });
+  if (!success) return noStore({ error: "Slow down: a few sounds per minute." }, 429);
+
+  const offline = () => noStore({ error: "The generator is offline right now." }, 503);
+  if (!ready) return offline();
+  try {
+    const res = await gateway(env, "/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: await request.text(),
+    });
+    const type = res.headers.get("Content-Type") || "";
+    if (res.ok && type.startsWith("audio/")) {
+      return new Response(res.body, { headers: { "Content-Type": type, "Cache-Control": "no-store" } });
+    }
+    // pass the gateway's own messages through, but not Cloudflare's error pages
+    return type.startsWith("application/json") && res.status !== 403 ? new Response(res.body, res) : offline();
+  } catch (error) {
+    console.error(error);
+    return offline();
+  }
+}
+
+// Serves a folder of the site as the root of its own subdomain.
+async function folder(request, env, url, prefix) {
+  url.pathname = prefix + url.pathname;
+  const response = await env.ASSETS.fetch(new Request(url, request));
+
+  // redirects point inside the folder, which the subdomain adds by itself
+  const location = response.headers.get("Location");
+  if (!location?.startsWith(prefix + "/")) return response;
+  const fixed = new Response(response.body, response);
+  fixed.headers.set("Location", location.slice(prefix.length));
+  return fixed;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -102,18 +164,12 @@ export default {
       return Response.json(data, { headers: { "Cache-Control": "public, max-age=900" } });
     }
 
-    if (url.hostname !== "learnai.isaiahboyd.xyz") {
-      return env.ASSETS.fetch(request);
+    if (url.hostname === SFX_HOST) {
+      return url.pathname.startsWith("/api/") ? sfx(request, env, url) : folder(request, env, url, "/sfx");
     }
 
-    url.pathname = "/learnai" + url.pathname;
-    const response = await env.ASSETS.fetch(new Request(url, request));
+    if (url.hostname === "learnai.isaiahboyd.xyz") return folder(request, env, url, "/learnai");
 
-    // redirects point inside /learnai, which this subdomain adds by itself
-    const location = response.headers.get("Location");
-    if (!location?.startsWith("/learnai/")) return response;
-    const fixed = new Response(response.body, response);
-    fixed.headers.set("Location", location.slice("/learnai".length));
-    return fixed;
+    return env.ASSETS.fetch(request);
   }
 };
