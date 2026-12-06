@@ -1,17 +1,18 @@
 import Link from "next/link";
+import { Profile } from "@/components/profile";
 
 export default function NotFound() {
   return (
-    <main id="main" className="page narrow lost">
-      <p className="eyebrow">
-        <b>404</b> Not found
-      </p>
-      <h1>Nothing out here but grass</h1>
-      <p className="actions">
-        <Link className="button" href="/">
-          Back home
-        </Link>
-      </p>
-    </main>
+    <div className="shell">
+      <Profile />
+      <main id="main" className="content">
+        <section>
+          <h1>Page not found</h1>
+          <p>
+            There is nothing at this address. <Link href="/">Return to the homepage</Link>.
+          </p>
+        </section>
+      </main>
+    </div>
   );
 }
