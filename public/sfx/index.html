@@ -2,116 +2,293 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>whiplash-1:flash · sound effects tester</title>
-<meta name="description" content="Type a sound, hear it. A test page for whiplash-1:flash. Powered by Stability AI.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0c">
+<title>whiplash-1:flash · sound effects chat</title>
+<meta name="description" content="Type a sound, hear it. Chat with whiplash-1:flash. Powered by Stability AI.">
 <link rel="icon" href="data:,">
 <style>
-  :root { --bg:#0a0a0a; --card:#141414; --line:#2e2e2e; --text:#f4f4f4; --muted:#9a9a9a; --hot:#d7ff3f; }
+  :root { --bg:#0b0b0c; --surface:#151517; --raise:#1e1e21; --line:rgb(255 255 255 / 0.09); --text:#ececee; --muted:#8e8e96; --hot:#ff5a1f;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; min-height: 100dvh;
-    display: flex; flex-direction: column; padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); }
-  main { width: 100%; max-width: 680px; margin: auto; padding: 32px 0; }
-  .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
-  header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
-  #status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--muted); }
-  #status.on::before { background: var(--hot); }
-  #status.off::before { background: #ff5c47; }
-  h1 { font-size: clamp(40px, 10vw, 72px); line-height: 1; letter-spacing: -0.04em; font-weight: 900; text-transform: uppercase; margin: 20px 0 28px; }
-  h1 span { color: var(--hot); }
-  form { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
-  form:focus-within { border-color: var(--hot); }
-  textarea { width: 100%; background: none; border: 0; outline: 0; resize: none; color: inherit; font: inherit; font-size: 18px;
-    min-height: 56px; max-height: 160px; padding: 4px 6px; }
-  textarea::placeholder { color: #6b6b6b; }
-  .bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-  fieldset { border: 0; display: flex; gap: 6px; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .app { height: 100dvh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(14px, env(safe-area-inset-top)) 18px 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; white-space: nowrap; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: #3ddc84; box-shadow: 0 0 10px #3ddc8499; }
+  .dot.off { background: var(--hot); }
+  .credit { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.35; }
+  .credit a { text-underline-offset: 2px; }
+
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--raise) transparent;
+    -webkit-mask-image: linear-gradient(transparent, #000 24px); mask-image: linear-gradient(transparent, #000 24px); }
+  #thread { max-width: 740px; margin: 0 auto; padding: 28px 18px 20px; display: flex; flex-direction: column; gap: 22px; }
+  .hello { display: none; text-align: center; padding: 0 18px 26px; animation: in 0.6s var(--ease) both; }
+  .hello h1 { font-size: clamp(26px, 5vw, 36px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+  .hello p { color: var(--muted); margin-top: 8px; }
+  .empty main { justify-content: center; padding-bottom: 8vh; }
+  .empty #scroll { display: none; }
+  .empty .hello { display: block; }
+
+  .dock { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 14px max(18px, env(safe-area-inset-bottom)); }
+  form { background: rgb(21 21 23 / 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 26px;
+    padding: 10px; box-shadow: 0 18px 50px rgb(0 0 0 / 0.45); transition: border-color 0.25s, box-shadow 0.25s; }
+  form:focus-within { border-color: rgb(255 255 255 / 0.22); }
+  textarea { display: block; width: 100%; background: none; border: 0; outline: 0; resize: none; color: inherit; font: 16px/24px inherit; font-family: inherit;
+    padding: 8px 10px; height: 40px; max-height: 136px; }
+  textarea::placeholder { color: #6d6d75; }
+  .bar { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+  fieldset { border: 0; display: flex; background: var(--raise); border-radius: 999px; padding: 3px; }
   fieldset input { position: absolute; opacity: 0; pointer-events: none; }
-  fieldset span, .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer; background: none; color: var(--muted); }
-  fieldset input:checked + span { background: var(--text); border-color: var(--text); color: var(--bg); }
-  fieldset input:focus-visible + span, button:focus-visible, a:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
-  #count { margin-left: auto; font-size: 12px; color: var(--muted); }
-  #go { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--hot); color: #111; font-size: 22px; font-weight: 900; cursor: pointer; }
-  #go:disabled { background: var(--line); color: var(--muted); cursor: default; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-  .chip:hover { color: var(--text); border-color: var(--muted); }
-  #note { min-height: 24px; font-size: 14px; color: var(--muted); }
-  #note.error { color: #ff7a68; }
-  ol { list-style: none; display: grid; gap: 10px; margin-top: 12px; }
-  li { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--card); }
-  li p { overflow-wrap: anywhere; margin-bottom: 10px; }
-  .row { display: flex; gap: 12px; align-items: center; }
-  audio { flex: 1; min-width: 0; height: 36px; }
-  a { color: var(--text); }
-  footer { max-width: 680px; margin: 0 auto; text-align: center; font-size: 12px; color: var(--muted); }
+  fieldset span { display: block; padding: 4px 13px; border-radius: 999px; font-size: 13px; color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  fieldset input:checked + span { background: #34343a; color: var(--text); }
+  fieldset input:focus-visible + span { outline: 2px solid var(--hot); }
+  #send { margin-left: auto; width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: #0b0b0c;
+    transition: transform 0.2s var(--ease), background 0.2s, opacity 0.2s; }
+  #send:hover:not(:disabled) { background: var(--hot); transform: translateY(-1px); }
+  #send:disabled { opacity: 0.22; cursor: default; }
+  #send svg { stroke-width: 2.5; }
+  .chips { display: none; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .empty .chips { display: flex; }
+  .chip { border: 1px solid var(--line); background: rgb(21 21 23 / 0.8); border-radius: 999px; padding: 7px 14px; font-size: 13px; color: var(--muted); transition: color 0.2s, border-color 0.2s, transform 0.2s var(--ease); }
+  .chip:hover { color: var(--text); border-color: rgb(255 255 255 / 0.24); transform: translateY(-1px); }
+
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  .msg { animation: in 0.45s var(--ease) both; }
+  .you { align-self: flex-end; max-width: 82%; background: var(--raise); border-radius: 20px 20px 6px 20px; padding: 10px 16px; overflow-wrap: anywhere; }
+  .bot { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+  .avatar { width: 30px; height: 30px; border-radius: 9px; background: var(--hot); color: #0b0b0c; display: grid; place-items: center; font: 800 12px ui-monospace, Consolas, monospace; }
+  .body { min-width: 0; padding-top: 3px; }
+  .thinking { font: 14px ui-monospace, Consolas, monospace; color: var(--muted); white-space: pre; }
+  .thinking b { color: var(--hot); font-weight: 400; }
+  .player { margin-top: 10px; display: flex; align-items: center; gap: 12px; background: rgb(21 21 23 / 0.9); border: 1px solid var(--line); border-radius: 18px; padding: 10px 12px 10px 10px; animation: in 0.5s var(--ease) both; }
+  .play { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: #0b0b0c; }
+  .play:hover { background: var(--hot); }
+  .play svg { fill: currentColor; stroke-width: 1.5; }
+  .wave { flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; gap: 2px; overflow: hidden; }
+  .wave i { flex: 1; min-width: 1px; border-radius: 2px; background: #45454c; transition: background 0.15s; }
+  .wave i.done { background: var(--hot); }
+  .save { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: var(--muted); }
+  .save:hover { color: var(--text); background: var(--raise); }
+  .error { color: #ff8a65; }
+  .retry { display: block; margin-top: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 13px; }
+
+  @media (max-width: 480px) { .credit { font-size: 11px; } .you { max-width: 90%; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <header class="mono">
-    <span>whiplash-1:flash</span>
-    <span id="status" role="status">checking…</span>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="app empty" id="app">
+  <header>
+    <div class="brand"><span class="dot" id="dot"></span>whiplash-1:flash<span id="status" role="status" hidden></span></div>
+    <!-- the license needs this attribution and the terms shown to anyone generating -->
+    <div class="credit">Powered by Stability AI<br><a href="https://github.com/isaiahagi/whiplash/blob/main/licenses/MODEL-TERMS.md">Using this accepts the model terms</a></div>
   </header>
-  <h1>Type a sound.<br><span>Hear it.</span></h1>
 
-  <form id="form">
-    <label for="prompt" hidden>Describe a sound</label>
-    <textarea id="prompt" maxlength="200" rows="2" placeholder="Describe a sound effect…" required></textarea>
-    <div class="bar">
-      <fieldset aria-label="Length">
-        <label><input type="radio" name="seconds" value="2"><span>2s</span></label>
-        <label><input type="radio" name="seconds" value="4" checked><span>4s</span></label>
-        <label><input type="radio" name="seconds" value="8"><span>8s</span></label>
-      </fieldset>
-      <span id="count" class="mono">0/200</span>
-      <button id="go" type="submit" aria-label="Generate sound" disabled>↑</button>
+  <main>
+    <div class="hello">
+      <h1>What should it sound like?</h1>
+      <p>Describe a sound effect and I'll make it.</p>
     </div>
-  </form>
+    <div id="scroll"><div id="thread" aria-live="polite"></div></div>
 
-  <div class="chips">
-    <button type="button" class="chip" data-p="basketball bouncing on a hardwood court, empty gym">Basketball bounce</button>
-    <button type="button" class="chip" data-p="heavy wooden door slamming shut, close microphone">Door slam</button>
-    <button type="button" class="chip" data-p="short bright confirmation chime, clean, no reverb">UI chime</button>
-    <button type="button" class="chip" data-p="light rain on a metal roof, distant thunder">Rain on metal</button>
-  </div>
-
-  <p id="note" aria-live="polite">English prompts only. A clip takes a little while.</p>
-  <ol id="results"></ol>
-</main>
-
-<footer>
-  <p><strong>Powered by Stability AI.</strong> This is Stable Audio 3 Small SFX, unchanged, under the name whiplash-1:flash.</p>
-  <p>By generating you agree to the <a href="https://github.com/isaiahagi/whiplash/blob/main/licenses/MODEL-TERMS.md">model terms</a>.
-    Prompts are sent to a home computer to make the sound. <a href="https://github.com/isaiahagi/whiplash">GitHub</a></p>
-</footer>
+    <div class="dock">
+      <form id="form">
+        <label for="prompt" hidden>Describe a sound</label>
+        <textarea id="prompt" rows="1" maxlength="200" placeholder="Describe a sound…" required></textarea>
+        <div class="bar">
+          <fieldset aria-label="Length">
+            <label><input type="radio" name="seconds" value="2"><span>2s</span></label>
+            <label><input type="radio" name="seconds" value="4" checked><span>4s</span></label>
+            <label><input type="radio" name="seconds" value="8"><span>8s</span></label>
+          </fieldset>
+          <button id="send" type="submit" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </form>
+      <div class="chips">
+        <button type="button" class="chip" data-p="basketball bouncing on a hardwood court, empty gym">Basketball bounce</button>
+        <button type="button" class="chip" data-p="heavy wooden door slamming shut, close microphone">Door slam</button>
+        <button type="button" class="chip" data-p="short bright confirmation chime, clean, no reverb">UI chime</button>
+        <button type="button" class="chip" data-p="light rain on a metal roof, distant thunder">Rain on metal</button>
+      </div>
+    </div>
+  </main>
+</div>
 
 <script>
   const $ = (id) => document.getElementById(id);
-  const form = $("form"), prompt = $("prompt"), go = $("go"), note = $("note"), results = $("results");
-  let busy = false;
+  const app = $("app"), form = $("form"), prompt = $("prompt"), send = $("send"), thread = $("thread"), scroller = $("scroll");
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';
+  const SAVE = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+  let busy = false, audioCtx = null, analyser = null, bins = null, current = null;
 
-  const update = () => {
-    $("count").textContent = prompt.value.length + "/200";
-    go.disabled = busy || prompt.value.trim().length < 3;
+  // ---- ASCII background: slow flowing terrain that lifts with sound ----
+  const canvas = $("bg"), g = canvas.getContext("2d");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const RAMP = "   .:+*x#%@";
+  let w, h, cw, cols, rows, energy = 0, phase = 0, last = 0;
+
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.font = "12px ui-monospace, Consolas, monospace";
+    g.textBaseline = "top";
+    cw = g.measureText("M").width;
+    cols = Math.ceil(w / cw); rows = Math.ceil(h / 14);
+    draw(0.033);
+  }
+
+  function draw(dt) {
+    let target = busy ? 0.55 : 0;
+    if (current && !current.paused && analyser) {
+      analyser.getByteFrequencyData(bins);
+      target = Math.min(1, (bins.reduce((a, b) => a + b, 0) / bins.length / 255) * 2.6);
+    }
+    energy += (target - energy) * 0.12;
+    phase += dt * (0.35 + energy * 2.2);
+    g.clearRect(0, 0, w, h);
+
+    const first = Math.floor(rows * 0.45);
+    for (let r = first; r < rows; r++) {
+      const depth = (r - first) / (rows - first); // 0 at the horizon, 1 at the bottom
+      let line = "", ridge = "";
+      for (let c = 0; c < cols; c++) {
+        const x = c * 0.055, y = r * 0.16;
+        let v = Math.sin(x + phase) + Math.sin(y * 1.7 - phase * 0.8 + Math.sin(x * 0.6)) + Math.sin((x + y) * 0.9 + phase * 0.5);
+        v = (v + 3) / 6;
+        const lit = Math.pow(v, 1.7) * (0.35 + depth) * (1 + energy * 0.9);
+        const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lit * RAMP.length))];
+        const hot = lit > 0.78;
+        line += hot ? " " : ch;
+        ridge += hot ? ch : " ";
+      }
+      g.fillStyle = "rgba(236,236,238," + (0.09 + depth * 0.2) + ")";
+      g.fillText(line, 0, r * 14);
+      g.fillStyle = "rgba(255,90,31," + (0.35 + depth * 0.45 + energy * 0.2) + ")";
+      g.fillText(ridge, 0, r * 14);
+    }
+  }
+
+  function loop(now) {
+    if (!calm.matches && now - last > 33) {
+      draw(Math.min(0.1, (now - last) / 1000));
+      last = now;
+    }
+    requestAnimationFrame(loop);
+  }
+  addEventListener("resize", size);
+  size();
+  requestAnimationFrame(loop);
+
+  // ---- audio ----
+  // Created from a click or key press, so the browser lets it run.
+  function wake() {
+    if (!audioCtx) {
+      audioCtx = new AudioContext();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.connect(audioCtx.destination);
+      bins = new Uint8Array(analyser.frequencyBinCount);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  async function peaks(blob, n) {
+    const data = (await audioCtx.decodeAudioData(await blob.arrayBuffer())).getChannelData(0);
+    const step = Math.floor(data.length / n);
+    const out = Array.from({ length: n }, (_, i) => {
+      let max = 0;
+      for (let j = i * step; j < (i + 1) * step; j += 8) max = Math.max(max, Math.abs(data[j]));
+      return max;
+    });
+    const loudest = Math.max(...out) || 1;
+    return out.map((p) => p / loudest);
+  }
+
+  const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
   };
-  const say = (text, error) => { note.textContent = text; note.className = error ? "error" : ""; };
+  const toBottom = () => scroller.scrollTo({ top: scroller.scrollHeight, behavior: calm.matches ? "auto" : "smooth" });
 
-  prompt.addEventListener("input", update);
-  prompt.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
-  });
-  document.querySelectorAll(".chip").forEach((chip) =>
-    chip.addEventListener("click", () => { prompt.value = chip.dataset.p; update(); prompt.focus(); }));
+  async function player(blob) {
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    const count = innerWidth < 520 ? 32 : 72;
+    const shape = await peaks(blob, count).catch(() => Array(count).fill(0.2));
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (go.disabled) return;
-    const text = prompt.value.trim();
-    const seconds = Number(new FormData(form).get("seconds"));
+    const play = el("button", { type: "button", className: "play", innerHTML: PLAY, ariaLabel: "Play" });
+    const bars = shape.map((p) => el("i", { style: "height:" + Math.max(3, Math.round(p * 34)) + "px" }));
+    const wave = el("button", { type: "button", className: "wave", ariaLabel: "Seek" }, ...bars);
+    const save = el("a", { href: url, download: "whiplash-" + Date.now() + ".wav", className: "save", innerHTML: SAVE, ariaLabel: "Download" });
+
+    const paint = () => {
+      const at = audio.duration ? (audio.currentTime / audio.duration) * bars.length : 0;
+      bars.forEach((bar, i) => bar.classList.toggle("done", i < at));
+      if (!audio.paused) requestAnimationFrame(paint);
+    };
+    const start = () => {
+      wake();
+      if (current && current !== audio) current.pause();
+      current = audio;
+      audio.play().catch(() => {});
+    };
+    // only route through the analyser when it is running, or the clip would be silent
+    if (audioCtx.state === "running") audioCtx.createMediaElementSource(audio).connect(analyser);
+
+    audio.onplay = () => { play.innerHTML = PAUSE; play.ariaLabel = "Pause"; paint(); };
+    audio.onpause = () => { play.innerHTML = PLAY; play.ariaLabel = "Play"; paint(); };
+    play.onclick = () => (audio.paused ? start() : audio.pause());
+    wave.onclick = (e) => {
+      const box = wave.getBoundingClientRect();
+      if (audio.duration && e.detail) audio.currentTime = Math.min(1, (e.clientX - box.left) / box.width) * audio.duration;
+      start();
+    };
+
+    const card = el("div", { className: "player" }, play, wave, save);
+    card.audio = audio;
+    return { card, start };
+  }
+
+  function trim() {
+    // keep memory flat: drop the oldest exchange after twelve
+    while (thread.children.length > 24) {
+      const old = thread.firstChild;
+      old.querySelectorAll(".player").forEach((card) => { card.audio.pause(); URL.revokeObjectURL(card.audio.src); });
+      old.remove();
+    }
+  }
+
+  async function ask(text, seconds, reply) {
     busy = true; update();
+    const say = el("div", { className: "thinking" });
+    reply.replaceChildren(say);
     const started = Date.now();
-    const timer = setInterval(() => say("Generating… " + Math.round((Date.now() - started) / 1000) + "s"), 500);
-    say("Generating…");
+    let frame = 0;
+    const tick = () => {
+      const eq = Array.from({ length: 8 }, (_, i) => "▁▂▃▄▅▆▇"[Math.round(3 + 3 * Math.sin(frame * 0.6 + i * 0.9))]).join("");
+      say.replaceChildren(el("b", { textContent: eq }), "  generating " + Math.round((Date.now() - started) / 1000) + "s");
+      frame++;
+    };
+    tick();
+    const timer = setInterval(tick, 110);
+    toBottom();
+
     try {
       const res = await fetch("/api/generate", {
         method: "POST",
@@ -119,44 +296,56 @@
         body: JSON.stringify({ prompt: text, seconds }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong.");
-      add(text, URL.createObjectURL(await res.blob()));
+      const { card, start } = await player(await res.blob());
       clearInterval(timer);
-      say("Done in " + Math.round((Date.now() - started) / 1000) + "s.");
+      reply.replaceChildren(el("div", { textContent: "Here's your " + seconds + "-second clip, made in " + Math.max(1, Math.round((Date.now() - started) / 1000)) + "s." }), card);
+      start();
     } catch (error) {
       clearInterval(timer);
-      say(error instanceof TypeError ? "Couldn't reach the server." : error.message, true);
+      const message = error instanceof TypeError ? "I couldn't reach the server." : error.message;
+      const retry = el("button", { type: "button", className: "retry", textContent: "Try again" });
+      retry.onclick = () => { if (!busy) { wake(); ask(text, seconds, reply); } };
+      reply.replaceChildren(el("div", { className: "error", textContent: message }), retry);
     } finally {
-      busy = false; update();
-    }
-  });
-
-  function add(text, url) {
-    const li = document.createElement("li");
-    const p = document.createElement("p");
-    const row = document.createElement("div");
-    const audio = document.createElement("audio");
-    const link = document.createElement("a");
-    p.textContent = text;
-    row.className = "row";
-    audio.controls = true;
-    audio.src = url;
-    link.href = url;
-    link.download = "whiplash-" + Date.now() + ".wav";
-    link.textContent = "Save";
-    row.append(audio, link);
-    li.append(p, row);
-    results.prepend(li);
-    audio.play().catch(() => {});
-    while (results.children.length > 6) {
-      URL.revokeObjectURL(results.lastChild.querySelector("audio").src);
-      results.lastChild.remove();
+      busy = false; update(); toBottom();
     }
   }
 
-  fetch("/api/status").then((r) => r.json()).then((s) => {
-    $("status").textContent = s.online ? "generator online" : "generator offline";
-    $("status").className = s.online ? "on" : "off";
-  }).catch(() => { $("status").textContent = "generator offline"; $("status").className = "off"; });
+  // ---- composer ----
+  function update() {
+    send.disabled = busy || prompt.value.trim().length < 3;
+    prompt.style.height = "40px";
+    prompt.style.height = Math.min(prompt.scrollHeight, 136) + "px";
+  }
+
+  prompt.addEventListener("input", update);
+  prompt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
+  document.querySelectorAll(".chip").forEach((chip) =>
+    chip.addEventListener("click", () => { prompt.value = chip.dataset.p; update(); form.requestSubmit(); }));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (send.disabled) return;
+    wake();
+    const text = prompt.value.trim();
+    const seconds = Number(new FormData(form).get("seconds"));
+    const reply = el("div", { className: "body" });
+    app.classList.remove("empty");
+    thread.append(
+      el("div", { className: "msg you", textContent: text }),
+      el("div", { className: "msg bot" }, el("div", { className: "avatar", textContent: "w:" }), reply));
+    trim();
+    prompt.value = "";
+    ask(text, seconds, reply);
+  });
+
+  const status = (online) => {
+    $("dot").className = "dot " + (online ? "on" : "off");
+    $("dot").title = $("status").textContent = online ? "Generator online" : "Generator offline";
+  };
+  fetch("/api/status").then((r) => r.json()).then((s) => status(s.online), () => status(false));
 
   update();
 </script>
