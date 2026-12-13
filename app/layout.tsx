@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { Background } from "@/components/background";
+import { SmoothScroll } from "@/components/scroll";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -18,54 +19,41 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  colorScheme: "dark",
+  themeColor: "#061225",
+  viewportFit: "cover",
 };
-
-// Runs before the page paints, so a saved dark theme never flashes white. With nothing saved it follows the system.
-const theme = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 const nav = [
   { href: "/", label: "Homepage" },
   { href: "/#about", label: "About" },
-  { href: "/#interests", label: "Interests" },
-  { href: "/#papers", label: "Papers" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#tools", label: "Tools" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#publications", label: "Publications" },
+  { href: "/#games", label: "Games" },
+  { href: "/#languages", label: "Languages" },
 ];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${text.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: theme }} />
-      </head>
+    <html lang="en" className={text.variable}>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <Background />
         <header className="top">
-          <div className="top-in">
-            <nav aria-label="Sections">
-              <ul>
-                {nav.map((item, i) => (
-                  <li key={item.href}>
-                    <a href={item.href} className={i === 0 ? "home" : undefined}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <ThemeToggle />
-          </div>
+          <nav aria-label="Sections">
+            <ul>
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </header>
         {children}
+        <SmoothScroll />
       </body>
     </html>
   );

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Profile } from "@/components/profile";
-import { RepoStats } from "@/components/repo-stats";
-import { about, experience, interests, links, paperInfo, papers, projects, site, tools } from "@/lib/content";
+import { about, contacts, experience, gameDev, languages, publications, site } from "@/lib/content";
 
 const person = {
   "@context": "https://schema.org",
@@ -10,10 +9,8 @@ const person = {
   url: site.url,
   jobTitle: site.title,
   email: site.email,
-  sameAs: [links.github, links.x],
+  sameAs: contacts.filter((c) => c.href.startsWith("https")).map((c) => c.href),
 };
-
-const paperUrl = (file: string) => `https://github.com/${paperInfo.repo}/blob/main/papers/${file}`;
 
 export default function Home() {
   return (
@@ -22,129 +19,70 @@ export default function Home() {
 
       <main id="main" className="content">
         <section id="about">
-          <h1>About</h1>
-          <ul className="list">
-            {about.map((paragraph) => (
-              <li key={paragraph}>{paragraph}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="interests">
-          <h2>Research interests</h2>
-          <ul className="list">
-            {interests.map((interest) => (
-              <li key={interest}>{interest}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="papers">
-          <h2>Research papers</h2>
-          <p className="note">{paperInfo.note}</p>
-          <ul className="list">
-            {papers.map((paper, i) => (
-              <li key={paper.file}>
-                <a className="title" href={paperUrl(paper.file)}>
-                  {paper.title}
-                </a>
-                <span className="meta">
-                  [{i + 1}] Technical report, {paperInfo.date}
-                </span>
-                <span className="text">{paper.summary}</span>
-                <span className="links">
-                  {paper.page ? <Link href={paper.page}>Read the paper</Link> : <a href={paperUrl(paper.file)}>Paper</a>}
-                  <a href={`https://github.com/${paperInfo.repo}`}>Code and data</a>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="projects">
-          <h2>Selected research &amp; projects</h2>
-          <ul className="list">
-            {projects.map((project) => (
-              <li key={project.repo}>
-                <a className="title" href={`https://github.com/${project.repo}`}>
-                  {project.name}
-                </a>
-                <span className="meta">
-                  {project.language} · <RepoStats repo={project.repo} stars={project.stars} forks={project.forks} />
-                </span>
-                <span className="text">{project.description}</span>
-                <span className="text">
-                  <b>Status:</b> {project.status}
-                </span>
-                <span className="links">
-                  <a href={`https://github.com/${project.repo}`}>GitHub</a>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="tools">
-          <h2>Open-source tools</h2>
-          <ul className="list">
-            {tools.map((tool) => (
-              <li key={tool.repo}>
-                <a className="title" href={`https://github.com/${tool.repo}`}>
-                  {tool.name}
-                </a>
-                <span className="meta">
-                  <RepoStats repo={tool.repo} stars={tool.stars} forks={tool.forks} />
-                </span>
-                <span className="text">
-                  {tool.description}
-                  {tool.href && (
-                    <>
-                      {" "}
-                      <a href={tool.href}>Open the {tool.hrefLabel}</a>.
-                    </>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <h1>
+            <span aria-hidden="true">💬</span> About Me
+          </h1>
+          <p>{about}</p>
         </section>
 
         <section id="experience">
-          <h2>Experience</h2>
+          <h2>
+            <span aria-hidden="true">💻</span> Experience
+          </h2>
           <ul className="list">
             {experience.map((job) => (
               <li key={job.org}>
-                {job.when && <em>{job.when}: </em>}
-                {job.role}, {job.org}. <a href={job.href}>{job.linkLabel}</a>
+                <em>{job.when}:</em> {job.role}, {job.href ? <a href={job.href}>{job.org}</a> : <strong>{job.org}</strong>}
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="work">
-          <h2>3D and game work</h2>
+        <section id="publications">
+          <h2>
+            <span aria-hidden="true">📝</span> Publications
+          </h2>
           <ul className="list">
-            <li>
-              Models and environments made with Blender and Unity. <Link href="/showcase">View the gallery</Link>.
-            </li>
+            {publications.map((paper) => (
+              <li key={paper.href}>
+                <a className="title" href={paper.href}>
+                  {paper.title}
+                </a>
+                <span className="meta">
+                  <b>{site.name}</b> · {paper.meta}
+                </span>
+                <span className="meta">{paper.summary}</span>
+              </li>
+            ))}
           </ul>
         </section>
 
-        <section id="contact">
-          <h2>Contact</h2>
+        <section id="games">
+          <h2>
+            <span aria-hidden="true">🎮</span> Game Development
+          </h2>
           <ul className="list">
-            <li>
-              For questions about the research, reproducing or comparing benchmark results, or collaboration, write to{" "}
-              <a href={`mailto:${site.email}`}>{site.email}</a>.
-            </li>
-            <li>
-              Also on <a href={links.github}>GitHub</a>, <a href={links.x}>X</a> (@IsaiahSrc) and{" "}
-              <a href={links.discord}>Discord</a>.
-            </li>
+            {gameDev.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
           </ul>
+          <p className="more">
+            <Link className="button" href="/showcase">
+              View 3D work
+            </Link>
+          </p>
         </section>
 
-        <footer>© 2026 {site.name}</footer>
+        <section id="languages">
+          <h2>
+            <span aria-hidden="true">⌨️</span> Languages
+          </h2>
+          <ul className="inline">
+            {languages.map((language) => (
+              <li key={language}>{language}</li>
+            ))}
+          </ul>
+        </section>
       </main>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />

@@ -1,31 +1,21 @@
-import { links, site } from "@/lib/content";
+import { Avatar } from "@/components/avatar";
+import { contacts, site } from "@/lib/content";
 
-const reach = [
-  { label: "Email", href: `mailto:${site.email}`, icon: "mail" },
-  { label: "X", href: links.x, icon: "x" },
-  { label: "GitHub", href: links.github, icon: "github" },
-  { label: "Discord", href: links.discord, icon: "discord" },
-];
-
-/** The left column: photo, name, title and links. */
+/** The left column: Discord avatar, name, title and contact links. */
 export function Profile() {
   return (
     <aside className="profile">
-      <img
-        className="avatar"
-        src="/img/profile.png"
-        width={400}
-        height={400}
-        alt="Isaiah Boyd's profile picture, a sleeping orange kitten"
-      />
+      <Avatar />
       <p className="name">{site.name}</p>
       <p className="role">{site.title}</p>
       <ul className="reach">
-        {reach.map((item) => (
+        {contacts.map((item) => (
           <li key={item.label}>
             <a href={item.href}>
               <i className="ico" style={{ "--ico": `url(/logos/${item.icon}.svg)` } as React.CSSProperties} aria-hidden="true" />
-              {item.label}
+              {/* the icon names the platform on screen; this says it to screen readers */}
+              <span className="sr">{item.label}: </span>
+              <span className="handle">{item.handle}</span>
             </a>
           </li>
         ))}

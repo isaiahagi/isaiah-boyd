@@ -1,16 +1,18 @@
 # isaiahboyd.xyz
 
-Personal research homepage in the academic-profile layout (top bar, photo and links on the left, bulleted sections on the right): about, research interests, research papers, selected projects,
-other work and contact. Geist type, pure white or pure black, and a light/dark toggle that remembers the choice
-(localStorage, applied before first paint by the script in `app/layout.tsx`).
-Next.js (static export), React and TypeScript, with one plain CSS file. The only client-side scripts are the theme
-toggle and the live GitHub star and fork counter.
+Personal homepage in the academic-profile layout (floating nav, profile on the left, sections on the right), in deep blue
+with text set straight on a looping rain video. Next.js (static export), React and TypeScript, with one plain CSS file.
+
+- `components/background.tsx`: the video. Web encodes are in `public/video/`
+  (Cloudflare assets must be under 25 MiB each).
+- `components/scroll.tsx`: eased wheel, keyboard and section-link scrolling, and the dashed scroll indicator.
+- `components/avatar.tsx`: the live Discord avatar and decoration through Lanyard, with `public/img/profile.png` as fallback.
+  The Discord account has to stay in the Lanyard server.
 
 ## Edit the content
 
-Everything shown on the site (about text, interests, papers, projects, tools, experience, 3D work) is in
-`lib/content.ts`. Star and fork numbers there are snapshots shown until GitHub answers; refresh them when you edit.
-Papers link to `isaiahagi/cpu/papers` on GitHub. Gallery images are in `public/showcase/`; the profile photo is `public/img/profile.png`.
+Everything shown on the site (about text, experience, publications, game development, languages, contacts, 3D work) is in
+`lib/content.ts`. Gallery images are in `public/showcase/`.
 
 ## Develop
 
