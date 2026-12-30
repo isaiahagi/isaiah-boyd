@@ -1,13 +1,16 @@
-/* A short academic-style homepage over a rain video: deep blue, text straight on the footage.
-   Layout: floating nav, profile on the left, sections on the right. */
+/* One column: Mewtwo in the site's two colors, the work in a player, then the facts.
+   #95608a and #000 do everything; the only other color comes from the work itself. */
 
 :root {
-  --bg: #061225;
-  --ink: #eef4ff;
-  --muted: #bccde8;
-  --rule: rgba(150, 190, 255, 0.16);
-  --link: #7fb8ff;
-  --raise: rgba(130, 180, 255, 0.1);
+  --bg: #000;
+  --ink: #f5f0f4;
+  --muted: #b3a7b0;
+  --accent: #95608a;
+  /* the accent lightened until small text on black passes 4.5:1 */
+  --link: #cfa0c5;
+  --rule: rgba(240, 220, 236, 0.14);
+  --raise: #171115;
+  --edge: clamp(1.25rem, 3.5vw, 4rem);
   --spring: cubic-bezier(0.32, 1.4, 0.5, 1);
   color-scheme: dark;
 }
@@ -32,10 +35,9 @@ html::-webkit-scrollbar {
 body {
   margin: 0;
   color: var(--ink);
-  font: 1rem/1.65 -apple-system, BlinkMacSystemFont, var(--font-text), "Segoe UI", system-ui, sans-serif;
+  font: 1.0625rem/1.6 var(--font-text), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  text-shadow: 0 1px 3px rgba(0, 6, 20, 0.7);
 }
 
 h1,
@@ -43,6 +45,10 @@ h2,
 p,
 ul {
   margin: 0;
+}
+
+button {
+  font: inherit;
 }
 
 ul {
@@ -102,320 +108,334 @@ section {
   top: 1rem;
 }
 
-/* video background */
-
-.backdrop {
-  position: fixed;
-  /* lvh keeps the video still while a phone's address bar slides away */
-  inset: 0 0 auto;
-  height: 100vh;
-  height: 100lvh;
-  z-index: -1;
-  background: var(--bg) url("/video/rain-poster.jpg") center / cover no-repeat;
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
-.backdrop video {
+.note {
+  color: var(--muted);
+}
+
+/* home */
+
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: min(62svh, 34rem);
+  padding: 2rem var(--edge) 0.5rem;
+  text-align: center;
+  isolation: isolate;
+}
+
+/* the GIF as a print in plum ink: grayscale, multiplied onto the accent */
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  max-width: 80rem;
+  margin: 0 auto;
+  background: var(--accent);
+}
+
+/* wider than the GIF band: its sides fade into the page */
+@media (min-width: 80rem) {
+  .poster {
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  }
+}
+
+.poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.35) brightness(0.8);
+  mix-blend-mode: multiply;
 }
 
-/* darkens the footage enough for text to read on top of it */
-.backdrop::after {
+.poster::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(rgba(3, 10, 24, 0.66), rgba(3, 10, 24, 0.8));
+  background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.65) 66%, #000 96%);
 }
 
-/* top nav: plain links over a hairline, scrolling away with the page */
+.home h1 {
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  letter-spacing: -0.04em;
+}
 
-.top {
+.home p {
+  margin-top: 0.35rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.social {
   display: flex;
-  justify-content: center;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: calc(0.9rem + env(safe-area-inset-top)) 1rem 0;
-}
-
-.top nav {
-  width: 100%;
-  padding-bottom: 0.7rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.top ul {
-  display: flex;
-  justify-content: center;
-  justify-content: safe center;
-  gap: 0.15rem;
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: none;
-  font-size: 0.9375rem;
-}
-
-.top a {
-  display: block;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: background-color 0.2s, color 0.2s, transform 0.35s var(--spring);
-}
-
-.top a:hover {
-  background: var(--raise);
-  color: var(--ink);
-}
-
-.top a:active {
-  transform: scale(0.94);
-}
-
-.top a:focus-visible {
-  outline-offset: -2px;
-}
-
-/* profile on the left, content on the right */
-
-.shell {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 2.5rem 2.75rem 4.5rem;
-  display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
-  gap: 3.5rem;
-  align-items: start;
-}
-
-.profile {
-  position: sticky;
-  top: 2rem;
-  text-align: center;
-}
-
-.avatar {
-  position: relative;
-  width: 8.5rem;
-  height: 8.5rem;
-  margin: 0 auto;
-  border-radius: 50%;
-  background: var(--raise);
-}
-
-.face {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* Discord draws decorations 1.2 times the size of the avatar */
-.decor {
-  position: absolute;
-  top: -10%;
-  left: -10%;
-  width: 120%;
-  max-width: none;
-  height: 120%;
-  pointer-events: none;
-}
-
-.name {
+  gap: 0.5rem;
   margin-top: 1.25rem;
-  font-size: 1.375rem;
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
-.role {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.reach {
-  margin-top: 1.25rem;
+.social a {
   display: grid;
-  gap: 0.15rem;
-  text-align: left;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #fff;
+  transition: background-color 0.2s;
 }
 
-.reach a {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.85rem;
-  color: var(--ink);
-  font-size: 0.875rem;
-  text-decoration: none;
-  transition: background-color 0.2s, transform 0.35s var(--spring);
-}
-
-.reach a:hover {
-  background: var(--raise);
-}
-
-.reach a:active {
-  transform: scale(0.97);
-}
-
-.handle {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.social a:hover {
+  background: var(--accent);
 }
 
 .ico {
-  width: 1.05rem;
-  height: 1.05rem;
+  background: #fff;
+}
+
+.ico {
+  width: 1.35rem;
+  height: 1.35rem;
   flex: none;
-  background: var(--link);
+  background: currentColor;
   -webkit-mask: var(--ico) center / contain no-repeat;
   mask: var(--ico) center / contain no-repeat;
 }
 
-/* sections */
+/* menu at the top of the page */
 
-.content section {
-  margin-top: 1.9rem;
-  scroll-margin-top: 1.5rem;
+.dock {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
 }
 
-.content section:first-child {
-  margin-top: 0;
+.dock ul {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: #000;
 }
 
-h1,
-h2 {
-  margin-bottom: 0.8rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 1.25rem;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.note {
-  margin-bottom: 1rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.list {
-  list-style: disc;
-  padding-left: 1.2rem;
-}
-
-.list li {
-  padding-left: 0.2rem;
-}
-
-.list li + li {
-  margin-top: 0.45rem;
-}
-
-.list li::marker {
-  color: var(--link);
-}
-
-.list .title,
-.list .meta {
+.dock a {
   display: block;
-}
-
-.list .title {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  color: #fff;
   font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
 }
 
-.list .meta {
-  margin-top: 0.2rem;
+.dock a:hover {
+  background: var(--accent);
+}
+
+/* work: a player, with every piece visible under it */
+
+.work {
+  width: min(56rem, 100% - 2 * var(--edge));
+  margin: 0 auto;
+  padding: 2.5rem 0 1.5rem;
+}
+
+/* the work page has no hero, so it leaves room for the menu */
+main.work {
+  padding-top: 6rem;
+}
+
+.player {
+  position: relative;
+  aspect-ratio: 2.2;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #000;
+}
+
+.player img,
+.player video {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.player img[data-whole],
+.player:fullscreen :is(img, video) {
+  object-fit: contain;
+}
+
+.player img[data-whole] {
+  padding: 1.5rem;
+}
+
+.player:fullscreen {
+  border-radius: 0;
+}
+
+.controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.controls button:hover {
+  background: var(--accent);
+}
+
+.controls svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin: 0.9rem 0 1.4rem;
+}
+
+.now h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.now p {
   color: var(--muted);
-  font-size: 0.9375rem;
 }
 
-.list .meta b {
-  color: var(--ink);
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem 0.6rem;
+}
+
+.thumbs button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.4rem;
+  object-fit: cover;
+  border-radius: 0.7rem;
+  transition: box-shadow 0.2s;
+}
+
+.thumbs button:hover,
+.thumbs button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.thumbs button:hover img {
+  box-shadow: 0 0 0 2px #5a3a53;
+}
+
+.thumbs button[aria-pressed="true"] img {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+/* about */
+
+.about {
+  width: min(56rem, 100% - 2 * var(--edge));
+  margin: 0 auto;
+  padding: 2.5rem 0 5rem;
+}
+
+.about h2 {
+  font-size: 1.5rem;
+}
+
+.about > p {
+  max-width: 40rem;
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  margin: 1.75rem 0 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts b {
+  display: block;
   font-weight: 600;
 }
 
-.list em {
-  color: var(--muted);
-}
+/* plain pages: 404 */
 
-.list strong {
-  font-weight: 500;
-}
-
-.more {
-  margin-top: 0.9rem;
+.plain {
+  padding: 5rem var(--edge) 8rem;
 }
 
 .button {
   display: inline-block;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--rule);
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
   border-radius: 999px;
-  background: var(--raise);
-  color: var(--ink);
-  font-size: 0.875rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.2s, transform 0.35s var(--spring);
-}
-
-.button:hover {
-  background: rgba(130, 180, 255, 0.2);
-}
-
-.button:active {
-  transform: scale(0.95);
-}
-
-.inline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
-}
-
-footer {
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-/* gallery */
-
-.gallery {
-  margin-top: 1.25rem;
-  display: grid;
-  gap: 1.75rem;
-}
-
-.gallery figure {
-  margin: 0;
-}
-
-.gallery img {
-  width: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-}
-
-.gallery figcaption {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.gallery figcaption strong {
-  color: var(--ink);
-  font-weight: 600;
 }
 
 /* the dashed scroll indicator */
@@ -445,7 +465,7 @@ footer {
   width: 1.1rem;
   height: 2px;
   border-radius: 2px;
-  background: #cfe3ff;
+  background: var(--link);
   transform-origin: right;
   translate: 0.6rem 0;
   scale: 0;
@@ -470,26 +490,16 @@ footer {
   }
 }
 
-/* narrow screens: the profile sits above the content */
-
-@media (max-width: 52rem) {
-  .shell {
-    display: block;
-    padding: 1.75rem 1.25rem 4.5rem;
-  }
-
-  .profile {
-    position: static;
-    margin-bottom: 2.25rem;
-  }
-}
-
 /* research paper: one centered reading column */
 
 .paper {
   max-width: 46rem;
   margin: 0 auto;
   padding: 2.5rem 1.5rem 4.5rem;
+}
+
+.paper > .note {
+  margin-bottom: 1.5rem;
 }
 
 .paper article > * + * {
@@ -510,6 +520,7 @@ footer {
 
 .paper h2 {
   margin: 2.5rem 0 0;
+  font-size: 1.4rem;
 }
 
 .paper h3 {
@@ -577,14 +588,27 @@ footer {
   }
 }
 
-/* phones: the four section links that fit */
-@media (max-width: 30rem) {
-  .top li:first-child,
-  .top li:last-child {
-    display: none;
+/* long reading pages have their own link home; the dock would sit on the text */
+body:has(.paper) .dock {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .player {
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
   }
 
-  .top a {
-    padding-inline: 0.7rem;
+  .thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .facts dd {
+    margin-bottom: 1.1rem;
   }
 }

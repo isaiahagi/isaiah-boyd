@@ -1,18 +1,18 @@
 # isaiahboyd.xyz
 
-Personal homepage in the academic-profile layout (floating nav, profile on the left, sections on the right), in deep blue
-with text set straight on a looping rain video. Next.js (static export), React and TypeScript, with one plain CSS file.
+One-page portfolio in `#95608a` and black: the hero GIF, a player with every piece of work under it, and an about section.
+Next.js (static export), React and TypeScript, with one plain CSS file.
 
-- `components/background.tsx`: the video. Web encodes are in `public/video/`
-  (Cloudflare assets must be under 25 MiB each).
+- `app/page.tsx`: the page. The hero GIF is `public/img/mewtwo.webp`; CSS recolors it.
+- `components/work.tsx`: the player and thumbnails, also served alone at `/showcase`.
+- `components/dock.tsx`: the menu at the top of the page.
 - `components/scroll.tsx`: eased wheel, keyboard and section-link scrolling, and the dashed scroll indicator.
-- `components/avatar.tsx`: the live Discord avatar and decoration through Lanyard, with `public/img/profile.png` as fallback.
-  The Discord account has to stay in the Lanyard server.
 
 ## Edit the content
 
-Everything shown on the site (about text, experience, publications, game development, languages, contacts, 3D work) is in
-`lib/content.ts`. Gallery images are in `public/showcase/`.
+Everything shown on the site (about text, experience, stack, contacts, 3D work) is in
+`lib/content.ts`. Clips and posters are in `public/work/`, thumbnails (400x225) in `public/work/thumbs/`, stills in
+`public/showcase/`.
 
 ## Develop
 

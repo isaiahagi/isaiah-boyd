@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
-import { Background } from "@/components/background";
+import { Instrument_Sans } from "next/font/google";
 import { SmoothScroll } from "@/components/scroll";
+import { Dock } from "@/components/dock";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const text = Geist({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const text = Instrument_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 const title = `${site.name} · ${site.title}`;
 
@@ -20,18 +20,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#061225",
+  themeColor: "#000000",
   viewportFit: "cover",
 };
-
-const nav = [
-  { href: "/", label: "Homepage" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#publications", label: "Publications" },
-  { href: "/#games", label: "Games" },
-  { href: "/#languages", label: "Languages" },
-];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -40,19 +31,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Background />
-        <header className="top">
-          <nav aria-label="Sections">
-            <ul>
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
         {children}
+        <Dock />
         <SmoothScroll />
       </body>
     </html>

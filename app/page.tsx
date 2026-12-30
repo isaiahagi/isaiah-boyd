@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { Profile } from "@/components/profile";
-import { about, contacts, experience, gameDev, languages, publications, site } from "@/lib/content";
+import { Work } from "@/components/work";
+import { about, contacts, experience, site, stack } from "@/lib/content";
 
 const person = {
   "@context": "https://schema.org",
@@ -14,78 +13,51 @@ const person = {
 
 export default function Home() {
   return (
-    <div className="shell">
-      <Profile />
+    <main id="main">
+      <section id="home" className="home">
+        <div className="poster">
+          <img src="/img/mewtwo.webp" width={1200} height={646} alt="" fetchPriority="high" />
+        </div>
+        <h1>{site.name}</h1>
+        <p>{site.title}</p>
+        <ul className="social">
+          {contacts.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} aria-label={`${item.label}: ${item.handle}`} title={item.handle}>
+                <i className="ico" style={{ "--ico": `url(/logos/${item.icon}.svg)` } as React.CSSProperties} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <main id="main" className="content">
-        <section id="about">
-          <h1>
-            <span aria-hidden="true">💬</span> About Me
-          </h1>
-          <p>{about}</p>
-        </section>
+      <section id="work" className="work" aria-label="Work">
+        <Work />
+      </section>
 
-        <section id="experience">
-          <h2>
-            <span aria-hidden="true">💻</span> Experience
-          </h2>
-          <ul className="list">
-            {experience.map((job) => (
-              <li key={job.org}>
-                <em>{job.when}:</em> {job.role}, {job.href ? <a href={job.href}>{job.org}</a> : <strong>{job.org}</strong>}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="publications">
-          <h2>
-            <span aria-hidden="true">📝</span> Publications
-          </h2>
-          <ul className="list">
-            {publications.map((paper) => (
-              <li key={paper.href}>
-                <a className="title" href={paper.href}>
-                  {paper.title}
-                </a>
-                <span className="meta">
-                  <b>{site.name}</b> · {paper.meta}
-                </span>
-                <span className="meta">{paper.summary}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="games">
-          <h2>
-            <span aria-hidden="true">🎮</span> Game Development
-          </h2>
-          <ul className="list">
-            {gameDev.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <p className="more">
-            <Link className="button" href="/showcase">
-              View 3D work
-            </Link>
-          </p>
-        </section>
-
-        <section id="languages">
-          <h2>
-            <span aria-hidden="true">⌨️</span> Languages
-          </h2>
-          <ul className="inline">
-            {languages.map((language) => (
-              <li key={language}>{language}</li>
-            ))}
-          </ul>
-        </section>
-      </main>
+      <section id="about" className="about">
+        <h2>About me</h2>
+        <p>{about}</p>
+        <dl className="facts">
+          {experience.map((job) => (
+            <div key={job.org} style={{ display: "contents" }}>
+              <dt>{job.when}</dt>
+              <dd>
+                <b>{job.href ? <a href={job.href}>{job.org}</a> : job.org}</b>
+                {job.role}
+              </dd>
+            </div>
+          ))}
+          <dt>Stack</dt>
+          <dd>{stack.map((item) => (item.note ? `${item.name} (${item.note})` : item.name)).join(", ")}</dd>
+          <dt>Contact</dt>
+          <dd>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </dd>
+        </dl>
+      </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-    </div>
+    </main>
   );
 }
